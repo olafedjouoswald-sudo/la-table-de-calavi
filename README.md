@@ -14,7 +14,7 @@ Site en ligne : https://olafedjouoswald-sudo.github.io/la-table-de-calavi/
 
 Photos libres de droits issues de Wikimedia Commons :
 
-- `img/amiwo.jpg` : Amiwô accompagné de la viande de poulet.jpg, par Aimeabibis (CC BY-SA 4.0), Wikimedia Commons
+- `img/amiwo.jpg` : Amiwô accompagné de poisson frit.jpg, par Aimeabibis (CC BY-SA 4.0), Wikimedia Commons
 - `img/akassa.jpg` : Akassa et monyo.jpg, par Jolyane01 (CC BY-SA 4.0), Wikimedia Commons
 - `img/igname.jpg` : Pounded Yam and Egusi Soup.jpg, par Justdifference (CC BY-SA 4.0), Wikimedia Commons
 - `img/gboma.jpg` : Gboma dessi.jpg, par Popo le Chien (Domaine public), Wikimedia Commons
@@ -27,9 +27,9 @@ Photos libres de droits issues de Wikimedia Commons :
 - `img/couscous.jpg` : Couscous with Chicken and Vegetable Stew.JPG, par Miansari66 (CC0), Wikimedia Commons
 - `img/demipoulet.jpg` : Grilled chicken and fries.jpg, par E4024 (CC BY-SA 4.0), Wikimedia Commons
 - `img/poulet.jpg` : Whole spiced chicken (roasted).jpg, par Jameswasswa (CC BY-SA 4.0), Wikimedia Commons
-- `img/poisson.jpg` : Grilled Tilapia 001.jpg, par Amuzujoe (CC BY-SA 4.0), Wikimedia Commons
+- `img/poisson.jpg` : Braised fish in Abidjan.jpg, par Aman ADO (CC BY-SA 4.0), Wikimedia Commons
 - `img/brochettes.jpg` : Suya (827408387).jpg, par usabin (CC BY 2.0), Wikimedia Commons
-- `img/chawarma.jpg` : Shawarma Sandwich.jpg, par Siqbal (CC BY-SA 3.0), Wikimedia Commons
+- `img/chawarma.jpg` : Chicken Shawarma Wrap - Lavash 2024-09-11.jpg, par Andy Li (CC0), Wikimedia Commons
 - `img/agneau.jpg` : Lamb chops on the barbecue 07.jpg, par domdomegg (CC BY 4.0), Wikimedia Commons
 - `img/alloco.jpg` : Aloko.jpg, par Krista (CC BY 2.0), Wikimedia Commons
 - `img/frites.jpg` : Plate of chips at the Chalet Cafe, Cowfold, West Sussex, England.jpg, par Acabashi (CC BY-SA 4.0), Wikimedia Commons

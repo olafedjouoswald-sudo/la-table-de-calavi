@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Table de Calavi</title>
 <meta name="claude:search" content="Site vitrine d'un restaurant chic de cuisine béninoise et internationale à Abomey-Calavi. On parcourt le menu par catégorie avec photos, on choisit l'accompagnement, on ajoute au panier et on envoie la commande au restaurant sur WhatsApp. Une section permet de demander à être recontacté pour un mariage, un anniversaire ou un événement. Page sombre et jaune safran avec bandeau défilant, horaires et adresse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23ffc533%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23b3261b%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -234,6 +235,64 @@ footer summary{cursor:pointer;min-height:32px}
 .okc h3{font-size:30px;margin-bottom:8px}
 .okc p{margin:0 auto 12px;color:var(--mut)}
 .okn{font:800 20px "Baloo 2",sans-serif;color:var(--red)!important}
+/* ===== Thème clair et chaleureux ===== */
+:root,:root[data-theme]{color-scheme:light;--bg:#fffaf2;--tx:#1d140f;--mut:#6b5a4e;--card:#fff1d6;--line:#f0e0c2}
+nav{background:rgba(255,250,242,.9);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 8px 24px -20px rgba(90,40,10,.5)}
+nav .links a{color:#4a3a2e}
+nav .links a:hover{color:var(--red)}
+.hero{background:radial-gradient(circle at 88% 18%,#ffd76a 0,transparent 42%),radial-gradient(circle at 5% 95%,#ffd2c2 0,transparent 40%),linear-gradient(160deg,#fff7e3,#ffe9c7);color:var(--ink)}
+.hero::before{background:radial-gradient(circle,rgba(179,38,27,.12),transparent 65%)}
+.hero h1{color:var(--ink)}
+.hero h1 em{color:var(--red);text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:.1em;text-underline-offset:.1em}
+.hero p{color:#5a4638}
+.tag{background:#fff;border-color:#f0d9ad;color:#4a3a2e;box-shadow:0 6px 16px -12px rgba(90,40,10,.5)}
+.hfacts{color:#6b5a4e}
+.hfacts b{color:var(--red)}
+.visual .ring{border-color:rgba(179,38,27,.35)}
+.visual .ph{box-shadow:0 40px 80px -30px rgba(120,50,10,.6);border:8px solid #fff}
+.badge{box-shadow:0 20px 40px -18px rgba(90,40,10,.45)}
+.sig{background:linear-gradient(#fffaf2,#fff4e0)}
+.sc{box-shadow:0 26px 50px -30px rgba(90,40,10,.7);transition:transform .35s,box-shadow .35s}
+.sc:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 36px 60px -30px rgba(90,40,10,.8)}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.cart{border-color:var(--red);box-shadow:0 26px 50px -36px rgba(90,40,10,.6)}
+.qty button{border-color:#d9c4a3}
+.ev{background:linear-gradient(150deg,#c22f20,#8e1d14)}
+.ev .lead{color:#ffe1d8}
+.types div{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.types span{color:#ffe1d8}
+.info{background:#fff1d6;color:var(--ink)}
+.info::before{background:repeating-linear-gradient(135deg,rgba(179,38,27,.04) 0 2px,transparent 2px 26px)}
+.info .head p{color:var(--mut)}
+.live{background:#fff;border-color:#f0d9ad;color:var(--ink)}
+.card{background:#fff;border-color:#f3e3c6;box-shadow:0 24px 46px -34px rgba(90,40,10,.6)}
+.card h3{color:var(--red)}
+.card>p:not(.big){color:var(--mut)!important}
+.span2 .big{color:#fff}
+.week div{background:#fff6e6;color:#7a6656}
+.week b{color:var(--ink)}
+.week .today{background:#ffe7a6;border-color:var(--sun)}
+.week .today b{color:var(--red)}
+.day .lbl{color:#7a6656}
+.day .bar{background:#f6e8cf}
+.day .now{background:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.day .nowl{color:var(--ink)}
+.addr p{color:#5a4638}
+.addr b{color:var(--ink)}
+.sub{color:var(--ink)}
+.chips span{background:#fff6e6;border-color:#f0d9ad;color:#4a3a2e}
+#wa3{background:#25d366;border-color:#25d366;color:#0b2e17!important}
+.span2{background:linear-gradient(120deg,var(--red),#e0521f);border:0;color:#fff}
+.span2 .big em{color:var(--sun)}
+.btn.sun{position:relative;overflow:hidden}
+.btn.sun::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+/* apparition au défilement */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.sc.rv.on:hover{transform:translateY(-8px) rotate(-.6deg)}
+.types div.rv.on:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -335,8 +394,8 @@ footer summary{cursor:pointer;min-height:32px}
 
 <section class="about band" id="apropos"><div class="in">
   <div class="collage" aria-hidden="true">
-    <figure class="f1" data-img="amiwo"></figure>
-    <figure class="f2" data-img="poisson"></figure>
+    <figure class="f1" data-img="poisson"></figure>
+    <figure class="f2" data-img="poulet"></figure>
     <figure class="f3" data-img="akassa"></figure>
     <div class="stamp"><span>Fait<br>maison<br>chaque jour</span></div>
   </div>
@@ -357,7 +416,7 @@ footer summary{cursor:pointer;min-height:32px}
 
 <section class="info band" id="infos"><div class="in">
   <div class="head">
-    <div><p class="kick" style="color:var(--sun)">Infos pratiques</p><h2 style="margin:0">Venez nous voir</h2></div>
+    <div><p class="kick">Infos pratiques</p><h2 style="margin:0">Venez nous voir</h2></div>
     <div class="live" id="live"><i></i><span id="livet">Ouvert</span></div>
   </div>
   <div class="igrid">
@@ -411,14 +470,14 @@ const RESTO = { name:"La Table de Calavi", whatsapp:"2290149716765", show:"+229 
 const NOTIF = { apikey:"" };
 /* Photos : nom du fichier dans img/ (sans extension) et crédit. Sans photo, une illustration s'affiche. */
 const PHOTOS = {"amiwo": "amiwo.jpg", "akassa": "akassa.jpg", "igname": "igname.jpg", "gboma": "gboma.jpg", "atassi": "atassi.jpg", "rizpoulet": "rizpoulet.jpg", "rizgras": "rizgras.jpg", "cantonais": "cantonais.jpg", "bolo": "bolo.jpg", "spapoulet": "spapoulet.jpg", "couscous": "couscous.jpg", "demipoulet": "demipoulet.jpg", "poulet": "poulet.jpg", "poisson": "poisson.jpg", "brochettes": "brochettes.jpg", "chawarma": "chawarma.jpg", "agneau": "agneau.jpg", "alloco": "alloco.jpg", "frites": "frites.jpg", "attieke": "attieke.jpg", "bissap": "bissap.jpg", "gingembre": "gingembre.jpg", "ananas": "ananas.jpg", "beignets": "beignets.jpg", "fruits": "fruits.jpg", "crepes": "crepes.jpg", "salade": "salade.jpg", "soupe": "soupe.jpg", "crevettes": "crevettes.jpg", "event": "event.jpg", "hero": "poulet.jpg"};
-const CREDITS = ["Amiwô accompagné de la viande de poulet.jpg : Aimeabibis, CC BY-SA 4.0, Wikimedia Commons", "Akassa et monyo.jpg : Jolyane01, CC BY-SA 4.0, Wikimedia Commons", "Pounded Yam and Egusi Soup.jpg : Justdifference, CC BY-SA 4.0, Wikimedia Commons", "Gboma dessi.jpg : Popo le Chien, Domaine public, Wikimedia Commons", "Waakye in Ghana.jpg : Edithobayaa1, CC BY-SA 4.0, Wikimedia Commons", "Parboiled rice with chicken, peppers, cucurbita, peas and tomato.jpg : Petar Milošević, CC BY-SA 4.0, Wikimedia Commons", "Ghana Jollof Rice with Chicken.jpg : Queen Murja10, CC BY-SA 4.0, Wikimedia Commons", "Fried Rice 1 (Eggs & Vegetables).jpg : Gary Dee, CC BY-SA 4.0, Wikimedia Commons", "Spaghetti Bolognese - Figaros, Brighton 2023-10-06.jpg : Andy Li, CC0, Wikimedia Commons", "Chicken Spaghetti.jpg : Thisisthestoryofagirl, CC BY-SA 4.0, Wikimedia Commons", "Couscous with Chicken and Vegetable Stew.JPG : Miansari66, CC0, Wikimedia Commons", "Grilled chicken and fries.jpg : E4024, CC BY-SA 4.0, Wikimedia Commons", "Whole spiced chicken (roasted).jpg : Jameswasswa, CC BY-SA 4.0, Wikimedia Commons", "Grilled Tilapia 001.jpg : Amuzujoe, CC BY-SA 4.0, Wikimedia Commons", "Suya (827408387).jpg : usabin, CC BY 2.0, Wikimedia Commons", "Shawarma Sandwich.jpg : Siqbal, CC BY-SA 3.0, Wikimedia Commons", "Lamb chops on the barbecue 07.jpg : domdomegg, CC BY 4.0, Wikimedia Commons", "Aloko.jpg : Krista, CC BY 2.0, Wikimedia Commons", "Plate of chips at the Chalet Cafe, Cowfold, West Sussex, England.jpg : Acabashi, CC BY-SA 4.0, Wikimedia Commons", "Attiéké Bénin.jpg : Chado07, CC0, Wikimedia Commons", "Sobolo.jpg : Noahalorwu, CC BY-SA 4.0, Wikimedia Commons", "Jus de gingembre-2025.jpg : Cheikh cherif, CC BY-SA 4.0, Wikimedia Commons", "A glass of pineapple juice.jpg : Uthman salma, CC0, Wikimedia Commons", "Nigerian-puff-puff-recipe cropped.jpg : Afrolems, CC BY-SA 4.0, Wikimedia Commons", "Fruit Salad 4.jpg : Gaurav Dhwaj Khadka, CC BY-SA 4.0, Wikimedia Commons", "Belgian milk chocolate crêpe - Oui Crêperie 2025-06-18.jpg : Andy Li, CC0, Wikimedia Commons", "Mixed salad in Ankara.jpg : E4024, CC BY-SA 4.0, Wikimedia Commons", "Fish pepper soup.jpg : Salma kyari, CC BY-SA 4.0, Wikimedia Commons", "Crispy deep-fried prawn of Ulakan.JPG : SpartacksCompatriot, CC BY-SA 3.0, Wikimedia Commons", "Table decorations during reception.jpg : Jess Mann, CC BY-SA 4.0, Wikimedia Commons"];
+const CREDITS = ["Amiwô accompagné de poisson frit.jpg : Aimeabibis, CC BY-SA 4.0, Wikimedia Commons", "Akassa et monyo.jpg : Jolyane01, CC BY-SA 4.0, Wikimedia Commons", "Pounded Yam and Egusi Soup.jpg : Justdifference, CC BY-SA 4.0, Wikimedia Commons", "Gboma dessi.jpg : Popo le Chien, Domaine public, Wikimedia Commons", "Waakye in Ghana.jpg : Edithobayaa1, CC BY-SA 4.0, Wikimedia Commons", "Parboiled rice with chicken, peppers, cucurbita, peas and tomato.jpg : Petar Milošević, CC BY-SA 4.0, Wikimedia Commons", "Ghana Jollof Rice with Chicken.jpg : Queen Murja10, CC BY-SA 4.0, Wikimedia Commons", "Fried Rice 1 (Eggs & Vegetables).jpg : Gary Dee, CC BY-SA 4.0, Wikimedia Commons", "Spaghetti Bolognese - Figaros, Brighton 2023-10-06.jpg : Andy Li, CC0, Wikimedia Commons", "Chicken Spaghetti.jpg : Thisisthestoryofagirl, CC BY-SA 4.0, Wikimedia Commons", "Couscous with Chicken and Vegetable Stew.JPG : Miansari66, CC0, Wikimedia Commons", "Grilled chicken and fries.jpg : E4024, CC BY-SA 4.0, Wikimedia Commons", "Whole spiced chicken (roasted).jpg : Jameswasswa, CC BY-SA 4.0, Wikimedia Commons", "Braised fish in Abidjan.jpg : Aman ADO, CC BY-SA 4.0, Wikimedia Commons", "Suya (827408387).jpg : usabin, CC BY 2.0, Wikimedia Commons", "Chicken Shawarma Wrap - Lavash 2024-09-11.jpg : Andy Li, CC0, Wikimedia Commons", "Lamb chops on the barbecue 07.jpg : domdomegg, CC BY 4.0, Wikimedia Commons", "Aloko.jpg : Krista, CC BY 2.0, Wikimedia Commons", "Plate of chips at the Chalet Cafe, Cowfold, West Sussex, England.jpg : Acabashi, CC BY-SA 4.0, Wikimedia Commons", "Attiéké Bénin.jpg : Chado07, CC0, Wikimedia Commons", "Sobolo.jpg : Noahalorwu, CC BY-SA 4.0, Wikimedia Commons", "Jus de gingembre-2025.jpg : Cheikh cherif, CC BY-SA 4.0, Wikimedia Commons", "A glass of pineapple juice.jpg : Uthman salma, CC0, Wikimedia Commons", "Nigerian-puff-puff-recipe cropped.jpg : Afrolems, CC BY-SA 4.0, Wikimedia Commons", "Fruit Salad 4.jpg : Gaurav Dhwaj Khadka, CC BY-SA 4.0, Wikimedia Commons", "Belgian milk chocolate crêpe - Oui Crêperie 2025-06-18.jpg : Andy Li, CC0, Wikimedia Commons", "Mixed salad in Ankara.jpg : E4024, CC BY-SA 4.0, Wikimedia Commons", "Fish pepper soup.jpg : Salma kyari, CC BY-SA 4.0, Wikimedia Commons", "Crispy deep-fried prawn of Ulakan.JPG : SpartacksCompatriot, CC BY-SA 3.0, Wikimedia Commons", "Table decorations during reception.jpg : Jess Mann, CC BY-SA 4.0, Wikimedia Commons"];
 
 const SIDES = ["Alloco","Frites","Attiéké","Riz blanc","Igname frite"];
 const MENU = [
   {id:"salade", cat:"Entrées", n:"Salade composée", d:"Crudités, œuf, avocat et vinaigrette maison", p:1500, c:["#3c9a52","#e23b2e"]},
   {id:"soupe", cat:"Entrées", n:"Soupe de poisson épicée", d:"Bouillon pimenté au poisson frais et légumes", p:2500, c:["#c2401f","#e8b48a"]},
   {id:"crevettes", cat:"Entrées", n:"Beignets de fruits de mer", d:"Crevettes et crabe frits, sauce pimentée maison", p:2500, c:["#d98a1c","#ff7a59"]},
-  {id:"amiwo", cat:"Plats béninois", n:"Amiwo au poulet", d:"Pâte de maïs à la tomate, poulet braisé, sauce pimentée", p:3000, c:["#b3261b","#8a4a1c"], chef:1},
+  {id:"amiwo", cat:"Plats béninois", n:"Amiwo, poisson ou poulet", d:"Pâte de maïs à la tomate, poisson frit ou poulet braisé, sauce pimentée", p:3000, c:["#b3261b","#8a4a1c"], chef:1},
   {id:"akassa", cat:"Plats béninois", n:"Akassa et poisson frit", d:"Akassa, poisson frit croustillant, piment vert", p:2500, c:["#f1e9da","#d9a441"]},
   {id:"igname", cat:"Plats béninois", n:"Igname pilée, sauce arachide", d:"Igname pilée moelleuse et sauce arachide à la viande", p:3500, c:["#f6f1e7","#b5652a"]},
   {id:"gboma", cat:"Plats béninois", n:"Pâte de maïs, sauce gboma", d:"Sauce aux légumes verts, viande et poisson fumé", p:2500, c:["#efe6cf","#2e7d3a"]},
@@ -431,7 +490,7 @@ const MENU = [
   {id:"couscous", cat:"Riz et pâtes", n:"Couscous au poulet", d:"Semoule fine, légumes mijotés et poulet", p:3500, c:["#ead9a6","#c2401f"]},
   {id:"demipoulet", cat:"Grillades", n:"Demi-poulet braisé", d:"Poulet mariné, grillé au feu de bois, avec un accompagnement au choix", p:4000, c:["#8a4a1c","#ffc533"], o:SIDES, chef:1},
   {id:"poulet", cat:"Grillades", n:"Poulet braisé entier", d:"Mariné aux épices et grillé au feu de bois, pour 2 ou 3 personnes, accompagnement au choix", p:7500, c:["#6e2e17","#ffc533"], o:SIDES},
-  {id:"poisson", cat:"Grillades", n:"Poisson braisé", d:"Bar ou carpe entier, oignons, tomates et accompagnement au choix", p:6000, c:["#6b6f75","#e23b2e"], o:SIDES},
+  {id:"poisson", cat:"Grillades", n:"Poisson braisé", d:"Bar ou carpe entier, braisé et nappé d'oignons et de tomates fraîches, accompagnement au choix", p:6000, c:["#6b6f75","#e23b2e"], o:SIDES},
   {id:"brochettes", cat:"Grillades", n:"Brochettes de bœuf (4)", d:"Bœuf mariné aux épices, oignons grillés", p:2500, c:["#6e2e17","#d98a1c"]},
   {id:"chawarma", cat:"Grillades", n:"Chawarma au poulet", d:"Pain libanais, poulet grillé, crudités et sauce ail", p:2000, c:["#e8c27a","#8a4a1c"]},
   {id:"agneau", cat:"Grillades", n:"Côtelettes d'agneau", d:"Côtelettes grillées aux herbes, accompagnement au choix", p:6500, c:["#7a3b22","#3c9a52"], o:SIDES},
@@ -446,7 +505,7 @@ const MENU = [
   {id:"crepes", cat:"Desserts", n:"Crêpes au chocolat", d:"Deux crêpes maison, sauce chocolat", p:1500, c:["#e8c27a","#5a2e1a"]}
 ];
 const CATS = ["Tous","Entrées","Plats béninois","Riz et pâtes","Grillades","Accompagnements","Boissons","Desserts"];
-const SIG = ["poulet","akassa","amiwo","chawarma"];
+const SIG = ["poulet","akassa","poisson","chawarma"];
 const PDJ = ["Riz au poulet","Amiwo au poulet","Spaghetti bolognaise","Igname pilée, sauce arachide","Riz au gras","Couscous au poulet","Poisson braisé"];
 
 const $ = id => document.getElementById(id);
@@ -615,12 +674,20 @@ $('call').href = `tel:+${RESTO.whatsapp}`;
 $('call').textContent = `Appeler le ${RESTO.show}`;
 $('pdj').textContent = PDJ[today];
 $('yr').textContent = now.getFullYear();
+
 const mqw = MENU.filter(m => m.cat !== 'Boissons' && m.cat !== 'Accompagnements').map(m => `<span>${m.n}</span>`).join('');
 $('mq').innerHTML = mqw + mqw;
 for (const el of document.querySelectorAll('[data-img]')) el.innerHTML = pic(el.dataset.img, el.dataset.img === 'hero' ? ["#b3261b","#8a4a1c"] : ["#ffc533","#b3261b"]);
 if (CREDITS.length) $('cred').textContent = CREDITS.join(' · ');
 
 renderTabs(); renderSig(); renderDishes(); slots(); update(); evUpdate();
+/* apparition au défilement */
+const rvEls = document.querySelectorAll('.band h2, .band .lead, .sc, .collage, .vals div, .types div, .card, .evimg, .ev form, .info .head');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = ''; }, 1200); } }, {threshold:.15});
+  rvEls.forEach(el => { const sib = [...el.parentElement.children].indexOf(el); el.style.transitionDelay = (sib % 4) * 90 + 'ms'; el.classList.add('rv'); io.observe(el); });
+}
+
 }
 </script>
 </body>
