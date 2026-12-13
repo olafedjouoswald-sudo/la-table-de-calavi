@@ -1,2 +1,5 @@
 photos-originales/
 photos-a-telecharger.tsv
+
+.vercel
+.env*
