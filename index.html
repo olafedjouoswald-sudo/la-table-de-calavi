@@ -153,7 +153,7 @@ nav .links a.on{color:var(--ink)}
 /* menu */
 .menu{background:var(--bg2)}
 .menu::before{content:"";position:absolute;inset:0 0 auto 0;height:80px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-.menu .in{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
+.menu .in{display:block}
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;flex:1 1 100%;scrollbar-width:thin}
 .tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#5a4637;font:500 15px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
@@ -186,11 +186,28 @@ nav .links a.on{color:var(--ink)}
 .qty button.add:hover{transform:scale(1.1) rotate(90deg)}
 .qty span{min-width:22px;text-align:center;font-weight:700}
 .none{color:var(--mut)}
-.cart{position:sticky;top:90px;background:#fff;border-radius:28px;padding:24px;box-shadow:var(--sh2);border:1px solid var(--line)}
+.drawer{position:fixed;inset:0;z-index:45;pointer-events:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(43,26,18,.45);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s}
+.drawer.open{pointer-events:auto}.drawer.open .scrim{opacity:1}
+.cart{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;border-radius:28px 0 0 28px;padding:26px 24px 30px;box-shadow:var(--sh2);overflow-y:auto;overscroll-behavior:contain;transform:translateX(105%);transition:transform .45s var(--ease)}
+.drawer.open .cart{transform:none}
+.cart .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font:400 26px/1 Inter,sans-serif;cursor:pointer;transition:transform .25s,background .2s}
+.cart .x:hover{transform:rotate(90deg);background:var(--blush)}
+.cart .empty{display:grid;gap:12px;justify-items:start}
+@media(max-width:600px){.cart{top:auto;left:0;width:100%;max-height:92vh;border-radius:28px 28px 0 0;transform:translateY(105%)}.cart::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:-12px auto 12px}}
+.cartbar{position:fixed;left:50%;bottom:18px;z-index:26;display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 10px 8px 8px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 20px 40px -16px rgba(43,26,18,.6);transform:translate(-50%,160%);transition:transform .5s var(--ease);white-space:nowrap;max-width:calc(100% - 100px)}
+.cartbar.show{transform:translate(-50%,0)}
+.cartbar:hover{background:#3d2619}
+.cartbar .cbn{min-width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-weight:700}
+.cartbar .cbt{background:rgba(255,255,255,.12);border-radius:999px;padding:8px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+.cartbar .cbt small{font-size:.65em;margin-left:3px;opacity:.8}
+@media(max-width:600px){.cartbar{left:12px;right:84px;max-width:none;justify-content:space-between;transform:translateY(160%)}.cartbar.show{transform:none}}
+@media(max-width:420px){.cartbar .cbl{font-size:0}.cartbar .cbl::after{content:"Ma commande";font-size:15px}}
+body.lock{overflow:hidden}
 .cart h3{font-size:26px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .cart h3 i{width:40px;height:40px;border-radius:12px;background:var(--blush);color:var(--red);display:grid;place-items:center}
 .cart h3 svg{width:22px;height:22px}
-.lines{list-style:none;padding:0;margin:0 0 10px;max-height:240px;overflow:auto}
+.lines{list-style:none;padding:0;margin:0 0 10px}
 .lines li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;animation:up .35s both}
 .lines button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;min-width:32px;min-height:32px;border-radius:50%}
 .lines button:hover{background:var(--blush);color:var(--red)}
@@ -207,7 +224,7 @@ textarea{min-height:72px;resize:vertical}
 .modes label:has(input:checked){border-color:var(--leaf);background:#eaf5ee}
 .note{font-size:13.5px;color:var(--mut)}
 .err{color:var(--red);font-size:14px;font-weight:600;min-height:1em;margin:0}
-@media(max-width:1000px){.menu .in{grid-template-columns:1fr}.cart{position:static}}
+
 
 /* événements */
 .ev{background:linear-gradient(160deg,#fff3e8,#fde4d4);overflow:hidden}
@@ -307,10 +324,10 @@ footer summary{cursor:pointer;min-height:32px}
 .fab:hover{transform:scale(1.08)}
 .fab svg{width:30px;height:30px}
 @keyframes fabin{from{transform:scale(0)}}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .4s var(--ease);z-index:30;max-width:calc(100% - 100px);box-shadow:var(--sh2)}
+#toast{position:fixed;left:50%;top:78px;transform:translateX(-50%) translateY(-220px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .4s var(--ease);z-index:30;max-width:calc(100% - 100px);box-shadow:var(--sh2)}
 #toast.show{transform:translateX(-50%) translateY(0)}
 .fly{position:fixed;z-index:50;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(184,50,31,.2);pointer-events:none}
-#ok{position:fixed;inset:0;background:rgba(43,26,18,.45);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:40;padding:16px}
+#ok{position:fixed;inset:0;z-index:60!important;background:rgba(43,26,18,.45);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:40;padding:16px}
 #ok[hidden]{display:none}
 .okc{background:#fff;color:var(--tx);border-radius:28px;padding:32px;max-width:420px;width:100%;text-align:center;animation:pop .5s var(--ease) both;box-shadow:var(--sh2)}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
@@ -378,26 +395,6 @@ footer summary{cursor:pointer;min-height:32px}
     </div>
     <div class="dishes" id="dishes"></div>
   </div>
-  <aside class="cart rv r" id="cart" aria-label="Votre commande">
-    <h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i>Votre commande</h3>
-    <ul class="lines" id="lines"></ul>
-    <div class="total"><span>Total</span><span id="total">0 F</span></div>
-    <form id="f" novalidate>
-      <label for="nm">Votre nom<input id="nm" autocomplete="name"></label>
-      <label for="tel">Votre numéro WhatsApp<input id="tel" type="tel" autocomplete="tel" placeholder="01 XX XX XX XX"></label>
-      <div class="modes" role="radiogroup" aria-label="Mode">
-        <label><input type="radio" name="mode" value="Livraison" checked>Livraison</label>
-        <label><input type="radio" name="mode" value="À emporter">À emporter</label>
-        <label><input type="radio" name="mode" value="Sur place">Sur place</label>
-      </div>
-      <label for="adr" id="adrl">Adresse ou quartier (Calavi ou Cotonou)<input id="adr" placeholder="Ex. Fidjrossè, près de la plage"></label>
-      <label for="hr">Heure souhaitée<select id="hr"></select></label>
-      <label for="nt">Précisions (facultatif)<textarea id="nt" placeholder="Pas trop pimenté, sans oignons…"></textarea></label>
-      <p class="err" id="err" role="status"></p>
-      <a class="btn wa" id="send" href="#" aria-disabled="true">Envoyer la commande sur WhatsApp</a>
-      <p class="note">Votre commande s'ouvre dans WhatsApp, déjà rédigée : appuyez sur Envoyer. Le restaurant reçoit votre nom, votre numéro et le détail, puis vous rappelle pour confirmer. Paiement à la livraison, en espèces ou Mobile Money.</p>
-    </form>
-  </aside>
 </div></section>
 
 <section class="ev band" id="evenements"><div class="in">
@@ -490,6 +487,31 @@ footer summary{cursor:pointer;min-height:32px}
   <span>Site réalisé par Josmerry Oswald CARENA</span>
   <details id="credits"><summary>Crédits photos</summary><p id="cred"></p></details>
 </div></footer>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <aside class="cart panel" id="cart" role="dialog" aria-modal="true" aria-labelledby="carth" tabindex="-1">
+    <button class="x" type="button" id="cartx" data-close aria-label="Fermer le panier">×</button>
+    <h3 id="carth"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i>Votre commande</h3>
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span>Total</span><span id="total">0 F</span></div>
+    <form id="f" novalidate>
+      <label for="nm">Votre nom<input id="nm" autocomplete="name"></label>
+      <label for="tel">Votre numéro WhatsApp<input id="tel" type="tel" autocomplete="tel" placeholder="01 XX XX XX XX"></label>
+      <div class="modes" role="radiogroup" aria-label="Mode">
+        <label><input type="radio" name="mode" value="Livraison" checked>Livraison</label>
+        <label><input type="radio" name="mode" value="À emporter">À emporter</label>
+        <label><input type="radio" name="mode" value="Sur place">Sur place</label>
+      </div>
+      <label for="adr" id="adrl">Adresse ou quartier (Calavi ou Cotonou)<input id="adr" placeholder="Ex. Fidjrossè, près de la plage"></label>
+      <label for="hr">Heure souhaitée<select id="hr"></select></label>
+      <label for="nt">Précisions (facultatif)<textarea id="nt" placeholder="Pas trop pimenté, sans oignons…"></textarea></label>
+      <p class="err" id="err" role="status"></p>
+      <a class="btn wa" id="send" href="#" aria-disabled="true">Envoyer la commande sur WhatsApp</a>
+      <p class="note">Votre commande s'ouvre dans WhatsApp, déjà rédigée : appuyez sur Envoyer. Le restaurant reçoit votre nom, votre numéro et le détail, puis vous rappelle pour confirmer. Paiement à la livraison, en espèces ou Mobile Money.</p>
+    </form>
+  </aside>
+</div>
+<button class="cartbar" id="cartbar" type="button" aria-label="Voir ma commande"><span class="cbn" id="cbn">0</span><span class="cbl">Voir ma commande</span><span class="cbt" id="cbt">0</span></button>
 <a class="fab" id="fab" href="#" aria-label="Écrire au restaurant sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
 <div id="toast" role="status"></div>
 <div id="ok" role="dialog" aria-modal="true" aria-labelledby="okt" hidden><div class="okc">
@@ -612,8 +634,9 @@ const update = () => {
   $('count').textContent = n;
   $('lines').innerHTML = it.length
     ? it.map(x => `<li><span>${x.q} × ${x.m.n}${x.o ? ` <small>(${x.o})</small>` : ''}</span><span><b class="amt">${P(x.m.p*x.q)}</b><button type="button" data-del="${esc(x.k)}" aria-label="Supprimer ${x.m.n}">×</button></span></li>`).join('')
-    : '<li class="none">Votre panier est vide. Ajoutez un plat avec le bouton +.</li>';
+    : '<li class="none empty">Votre panier est vide. Ajoutez un plat avec le bouton +.<button type="button" class="btn red" data-close style="min-height:44px">Voir le menu</button></li>';
   $('total').innerHTML = P(total);
+  $('cbn').textContent = n; $('cbt').innerHTML = P(total); $('cartbar').classList.toggle('show', n > 0);
   const mode = document.querySelector('input[name=mode]:checked').value;
   $('adrl').style.display = mode === 'Livraison' ? '' : 'none';
   let e = '';
@@ -629,9 +652,9 @@ const update = () => {
 
 let tt;
 const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1700); };
-const bump = () => { const b = $('count'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); };
+const bump = () => { const cb = $('cartbar'); cb.animate && cb.animate([{scale:1},{scale:1.07},{scale:1}],{duration:400}); const b = $('count'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); };
 const fly = el => {
-  const c = $('gocart'); if (!el || !c || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('cartbar').classList.contains('show') ? $('cartbar') : $('gocart'); if (!el || !c || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const a = el.getBoundingClientRect(), b = c.getBoundingClientRect();
   const dot = document.createElement('span'); dot.className = 'fly';
   dot.style.left = (a.left + a.width/2 - 9) + 'px'; dot.style.top = (a.top + a.height/2 - 9) + 'px';
@@ -666,7 +689,11 @@ const notify = text => fetch(`https://api.callmebot.com/whatsapp.php?phone=%2B${
 const showOk = (title, body, num) => { $('okt').textContent = title; $('okm').textContent = body; $('okn').textContent = num || ''; $('ok').hidden = false; $('okclose').focus(); };
 $('okclose').addEventListener('click', () => { $('ok').hidden = true; });
 $('ok').addEventListener('click', e => { if (e.target.id === 'ok') $('ok').hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('ok').hidden = true; });
+const openCart = () => { $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden','false'); document.body.classList.add('lock'); setTimeout(() => $('cartx').focus(), 50); };
+const closeCart = () => { if (!$('drawer').classList.contains('open')) return; $('drawer').classList.remove('open'); $('drawer').setAttribute('aria-hidden','true'); document.body.classList.remove('lock'); };
+$('drawer').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeCart(); });
+$('cartbar').addEventListener('click', openCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('ok').hidden = true; closeCart(); } });
 let busy = false;
 $('send').addEventListener('click', async e => {
   if ($('send').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
@@ -675,7 +702,7 @@ $('send').addEventListener('click', async e => {
   const num = 'TC-' + String(Date.now()).slice(-5);
   const text = msg().replace('*Nouvelle commande, ' + RESTO.name + '*', `*Nouvelle commande ${num}, ${RESTO.name}*`);
   $('send').textContent = 'Envoi en cours…';
-  try { await notify(text); cart = {}; renderDishes(); update(); showOk('Commande envoyée !', `Merci ${$('nm').value.trim()} ! Le restaurant a bien reçu votre commande et vous appelle au ${$('tel').value.trim()} pour confirmer.`, `Commande n° ${num}`); }
+  try { await notify(text); closeCart(); cart = {}; renderDishes(); update(); showOk('Commande envoyée !', `Merci ${$('nm').value.trim()} ! Le restaurant a bien reçu votre commande et vous appelle au ${$('tel').value.trim()} pour confirmer.`, `Commande n° ${num}`); }
   catch (err) { $('err').textContent = 'Envoi impossible pour le moment. Réessayez ou écrivez-nous sur WhatsApp.'; }
   $('send').textContent = 'Valider la commande'; busy = false;
 });
@@ -691,7 +718,7 @@ if (NOTIF.apikey) {
   $('esend').textContent = 'Je veux être recontacté';
   for (const n of document.querySelectorAll('#f .note')) n.textContent = 'En validant, votre commande est transmise directement au restaurant, qui vous appelle pour confirmer. Paiement à la livraison, en espèces ou Mobile Money.';
 }
-$('gocart').addEventListener('click', () => $('cart').scrollIntoView({behavior:'smooth', block:'start'}));
+$('gocart').addEventListener('click', openCart);
 
 /* demande de rappel événement */
 const evUpdate = () => {
