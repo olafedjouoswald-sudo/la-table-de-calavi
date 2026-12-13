@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Table de Calavi</title>
+<meta name="claude:search" content="Site vitrine d'un restaurant chic de cuisine béninoise et internationale à Abomey-Calavi. On parcourt le menu par catégorie avec photos, on choisit l'accompagnement, on ajoute au panier et on envoie la commande au restaurant sur WhatsApp. Une section permet de demander à être recontacté pour un mariage, un anniversaire ou un événement. Page sombre et jaune safran avec bandeau défilant, horaires et adresse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:#ffc533;--red:#b3261b;--leaf:#1f7a4a;--ink:#16100c;--ink2:#221813;
+--bg:light-dark(#fff,#16100c);--tx:light-dark(#1d140f,#f7efe6);--mut:light-dark(#6b5a4e,#c9b8a8);
+--card:light-dark(#fff8ea,#241a14);--line:light-dark(#f0e2c8,#3d2b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:10px}
+h3{font-size:21px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut)}
+.kick{font:700 17px "Baloo 2",sans-serif;color:var(--red);margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font:700 17px "Baloo 2",Inter,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink);box-shadow:0 10px 30px -12px var(--sun)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wa{background:#25d366;border-color:#25d366;color:#0b2e17;width:100%}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(22,16,12,.94);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #2e221a}
+nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:800 22px "Baloo 2",sans-serif;text-decoration:none;margin-right:auto;flex:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--sun);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--red)}
+nav .links{display:flex;gap:20px;overflow-x:auto;font-weight:500;font-size:15px;scrollbar-width:none}
+nav .links a{text-decoration:none;flex:none;padding:10px 0;color:#e9dccd}
+nav .links a:hover{color:var(--sun)}
+.cartbtn{flex:none;background:var(--sun);color:var(--ink);border:0;border-radius:999px;min-height:44px;padding:0 16px;font:700 15px Inter,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--ink);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.18)}}
+@media(max-width:620px){.logo span{display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:780px;height:780px;right:-200px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,51,.22),transparent 65%);z-index:-1}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,80px);margin:14px 0 18px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{font-size:18px;color:#e2d4c4}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.07);border:1px solid #3d2b20;color:#f3e3cf;font-weight:500;font-size:14px;padding:7px 14px;border-radius:999px}
+.tag i{width:9px;height:9px;border-radius:50%;background:#3ddc84;animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}0%{box-shadow:0 0 0 0 #3ddc84}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hfacts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:30px;font-size:15px;color:#cdbca9}
+.hfacts b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--sun)}
+.visual{position:relative;aspect-ratio:1/1;max-width:600px;width:100%;justify-self:center}
+.visual .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,197,51,.45);animation:spin 50s linear infinite}
+.visual .ph{position:absolute;inset:6%;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -30px #000;background:#2a1d15}
+.visual .ph img,.visual .ph svg{width:100%;height:100%;object-fit:cover;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -20px #000;font-size:14px;animation:float 5s ease-in-out infinite}
+.badge b{display:block;font:800 18px "Baloo 2",sans-serif;color:var(--red)}
+.badge.b1{left:-4%;bottom:14%}
+.badge.b2{right:-2%;top:10%;animation-delay:-2.5s;background:var(--sun)}
+.badge.b2 b{color:var(--ink)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.up{animation:up .8s both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.visual{max-width:440px}.badge.b1{left:0}.badge.b2{right:0}}
+
+.marquee{background:var(--sun);color:var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0;font:800 22px "Baloo 2",sans-serif}
+.marquee div{display:inline-block;animation:mq 40s linear infinite}
+.marquee span{margin:0 18px}
+.marquee span:nth-child(even){color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* signature */
+.sig .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:30px}
+.sc{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#2a1d15;color:#fff}
+.sc img,.sc svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sc:hover img,.sc:hover svg{transform:scale(1.07)}
+.sc .ov{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,rgba(16,10,7,.92) 45%)}
+.sc .ov p{color:#e6d7c6;font-size:15px;margin:4px 0 12px}
+.sc .ov .row{display:flex;justify-content:space-between;align-items:center}
+.sc .price{color:var(--sun)}
+
+/* menu */
+.menu{background:var(--card)}
+.menu .in{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:32px;align-items:start}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:1 1 100%}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--tx);font:600 15px Inter,sans-serif;cursor:pointer;transition:background .2s}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+#q{max-width:320px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.dish{background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;animation:up .4s both;transition:box-shadow .25s,transform .25s}
+.dish:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(0,0,0,.5)}
+.dish .im{aspect-ratio:4/3;overflow:hidden;background:#2a1d15;position:relative}
+.dish .im img,.dish .im svg{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dish:hover .im img,.dish:hover .im svg{transform:scale(1.06)}
+.dish .chef{position:absolute;top:10px;left:10px;background:var(--sun);color:var(--ink);font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px}
+.dish .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish p{color:var(--mut);font-size:14.5px;margin:0}
+.dish select{min-height:44px;font-size:15px}
+.dish .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.price{font:800 21px "Baloo 2",sans-serif;color:var(--red)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--tx);font:700 20px Inter,sans-serif;cursor:pointer}
+.qty button.add{background:var(--red);border-color:var(--red);color:#fff}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.none{color:var(--mut)}
+
+.cart{position:sticky;top:84px;background:var(--bg);border:2px solid var(--ink);border-radius:24px;padding:20px}
+.cart h3{font-size:26px;margin-bottom:8px}
+.lines{list-style:none;padding:0;margin:0 0 10px;max-height:240px;overflow:auto}
+.lines li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.lines button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;min-width:32px;min-height:32px}
+.total{display:flex;justify-content:space-between;font:800 22px "Baloo 2",sans-serif;margin:6px 0 14px}
+form{display:grid;gap:10px}
+label{font-weight:600;font-size:14px;display:grid;gap:4px}
+input,select,textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--tx);min-height:46px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px;padding:0 8px;background:var(--bg)}
+.modes input{width:auto;min-height:0}
+.modes label:has(input:checked){border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--bg))}
+.note{font-size:13.5px;color:var(--mut)}
+.err{color:var(--red);font-size:14px;font-weight:600;min-height:1em;margin:0}
+@media(max-width:1000px){.menu .in{grid-template-columns:1fr}.cart{position:static}}
+
+/* events */
+.ev{background:var(--ink);color:#fff}
+.ev .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.ev .lead{color:#d8c7b3}
+.ev .kick{color:var(--sun)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:24px 0}
+.types div{background:var(--ink2);border:1px solid #3d2b20;border-radius:18px;padding:16px;transition:border-color .2s,transform .2s}
+.types div:hover{border-color:var(--sun);transform:translateY(-3px)}
+.types b{display:block;font:800 19px "Baloo 2",sans-serif;color:var(--sun)}
+.types span{font-size:14px;color:#cdbca9}
+.evimg{border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#2a1d15;margin-bottom:18px}
+.evimg img,.evimg svg{width:100%;height:100%;object-fit:cover}
+.ev form{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.ev form input,.ev form select,.ev form textarea{background:#fff;color:var(--ink);border-color:#e6d8c2}
+.ev .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-weight:500;border:1.5px solid #e6d8c2;border-radius:999px;padding:0 12px;min-height:44px;cursor:pointer}
+.checks input{width:auto;min-height:0}
+.checks label:has(input:checked){border-color:var(--leaf);background:#e8f4ec}
+@media(max-width:860px){.ev .in{grid-template-columns:1fr}}
+@media(max-width:480px){.ev .row{grid-template-columns:1fr}}
+
+/* about + info */
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.vals div{background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.vals b{font:800 22px "Baloo 2",sans-serif;display:block;color:var(--red)}
+@media(max-width:820px){.about .in{grid-template-columns:1fr}}
+.info{background:var(--red);color:#fff}
+.info .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.box{background:rgba(0,0,0,.18);border-radius:22px;padding:24px}
+.box h3{margin-bottom:10px;color:var(--sun)}
+.box p{color:#ffe4dc}
+.box .note{color:#ffd0c4}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.hours li.today{font-weight:700;color:var(--sun)}
+footer{background:var(--ink);color:#d8c7b3;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+footer.band{padding-block:26px}
+footer details{flex-basis:100%;font-size:13px;color:#a8977f}
+footer summary{cursor:pointer;min-height:32px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;border:1px solid var(--sun);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s;z-index:30;max-width:calc(100% - 32px)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#top"><i></i><span>La Table de Calavi</span></a>
+  <div class="links"><a href="#menu">Menu</a><a href="#evenements">Événements</a><a href="#apropos">À propos</a><a href="#infos">Horaires et adresse</a></div>
+  <button class="cartbtn" id="gocart" type="button">Panier <b id="count">0</b></button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in">
+  <div>
+    <span class="tag up" id="open"><i></i>Ouvert tous les jours de 11 h à minuit</span>
+    <h1 class="up d1">Les saveurs du Bénin, <em>servies avec élégance</em></h1>
+    <p class="up d2">Cuisine béninoise et plats du monde, préparés chaque jour avec des produits frais du marché. Commandez en ligne, livraison dans tout Abomey-Calavi et Cotonou.</p>
+    <div class="cta up d3">
+      <a class="btn sun" href="#menu">Commander maintenant</a>
+      <a class="btn" href="#evenements">Organiser un événement</a>
+    </div>
+    <div class="hfacts up d3">
+      <div><b>11 h à 0 h</b>7 jours sur 7</div>
+      <div><b>Calavi et Cotonou</b>livraison</div>
+      <div><b>Dès 1 500 F</b>le plat</div>
+    </div>
+  </div>
+  <div class="visual up d2">
+    <div class="ring"></div>
+    <div class="ph" data-img="hero"></div>
+    <div class="badge b1"><b>Plat du jour</b><span id="pdj">Riz au poulet</span></div>
+    <div class="badge b2"><b>Livraison</b>Calavi et Cotonou</div>
+  </div>
+</div></header>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="sig band"><div class="in">
+  <p class="kick">Nos incontournables</p>
+  <h2>Les plats que l'on vient chercher</h2>
+  <div class="grid" id="sig"></div>
+</div></section>
+
+<section class="menu band" id="menu"><div class="in">
+  <div>
+    <p class="kick">La carte</p>
+    <h2>Notre menu</h2>
+    <p class="lead">Choisissez vos plats et votre accompagnement, puis envoyez la commande sur WhatsApp. Prix en francs CFA.</p>
+    <div class="tools">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <input id="q" type="search" placeholder="Rechercher un plat" aria-label="Rechercher un plat">
+    </div>
+    <div class="dishes" id="dishes"></div>
+  </div>
+  <aside class="cart" id="cart" aria-label="Votre commande">
+    <h3>Votre commande</h3>
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span>Total</span><span id="total">0 F</span></div>
+    <form id="f" novalidate>
+      <label for="nm">Votre nom<input id="nm" autocomplete="name"></label>
+      <label for="tel">Votre numéro WhatsApp<input id="tel" type="tel" autocomplete="tel" placeholder="01 XX XX XX XX"></label>
+      <div class="modes" role="radiogroup" aria-label="Mode">
+        <label><input type="radio" name="mode" value="Livraison" checked>Livraison</label>
+        <label><input type="radio" name="mode" value="À emporter">À emporter</label>
+        <label><input type="radio" name="mode" value="Sur place">Sur place</label>
+      </div>
+      <label for="adr" id="adrl">Adresse ou quartier (Calavi ou Cotonou)<input id="adr" placeholder="Ex. Fidjrossè, près de la plage"></label>
+      <label for="hr">Heure souhaitée<select id="hr"></select></label>
+      <label for="nt">Précisions (facultatif)<textarea id="nt" placeholder="Pas trop pimenté, sans oignons…"></textarea></label>
+      <p class="err" id="err" role="status"></p>
+      <a class="btn wa" id="send" href="#" aria-disabled="true">Envoyer la commande sur WhatsApp</a>
+      <p class="note">Votre commande s'ouvre dans WhatsApp, déjà rédigée : appuyez sur Envoyer. Le restaurant reçoit votre nom, votre numéro et le détail, puis vous rappelle pour confirmer. Paiement à la livraison, en espèces ou Mobile Money.</p>
+    </form>
+  </aside>
+</div></section>
+
+<section class="ev band" id="evenements"><div class="in">
+  <div>
+    <p class="kick">Traiteur et service</p>
+    <h2>Votre fête, on s'occupe de tout</h2>
+    <p class="lead">Mariages, anniversaires, baptêmes, réunions d'entreprise : nous préparons le repas, livrons sur votre lieu de réception et assurons le service à table avec notre équipe.</p>
+    <div class="types">
+      <div><b>Mariages</b><span>Buffet ou service à l'assiette</span></div>
+      <div><b>Anniversaires</b><span>Menus pour petits et grands</span></div>
+      <div><b>Baptêmes</b><span>Cuisine béninoise traditionnelle</span></div>
+      <div><b>Entreprises</b><span>Séminaires, pauses et cocktails</span></div>
+    </div>
+    <div class="evimg" data-img="event"></div>
+  </div>
+  <form id="ef" novalidate>
+    <h3 style="font-size:26px">Être recontacté</h3>
+    <p style="color:#5b4a3e;font-size:15px">Laissez-nous vos coordonnées : notre équipe vous écrit sur WhatsApp pour discuter de votre événement et préparer une proposition sur mesure.</p>
+    <label for="en">Votre nom<input id="en" autocomplete="name"></label>
+    <label for="et">Votre numéro WhatsApp<input id="et" type="tel" autocomplete="tel" placeholder="01 XX XX XX XX"></label>
+    <label for="ety">Type d'événement<select id="ety"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Réunion ou séminaire</option><option>Autre</option></select></label>
+    <p class="err" id="eerr" role="status"></p>
+    <a class="btn wa" id="esend" href="#" aria-disabled="true">Je veux être recontacté</a>
+  </form>
+</div></section>
+
+<section class="about band" id="apropos"><div class="in">
+  <div>
+    <p class="kick">Notre histoire</p>
+    <h2>Une cuisine de maison, un service de grand restaurant</h2>
+    <p class="lead">La Table de Calavi, c'est la rencontre des recettes de nos mamans et d'un service soigné. Chaque matin, nos cuisiniers choisissent les légumes, le poisson et les épices au marché.</p>
+    <p>Sur place dans une salle chaleureuse, à emporter ou livré chez vous : on vous sert comme à la maison, avec le soin d'une grande table.</p>
+  </div>
+  <div class="vals">
+    <div><b>Frais du jour</b>Produits achetés chaque matin au marché</div>
+    <div><b>Fait maison</b>Sauces, marinades et piments préparés sur place</div>
+    <div><b>Ouvert tard</b>Tous les jours jusqu'à minuit</div>
+    <div><b>Rapide</b>Commande confirmée sur WhatsApp en quelques minutes</div>
+  </div>
+</div></section>
+
+<section class="info band" id="infos"><div class="in">
+  <div class="box">
+    <h3>Horaires</h3>
+    <ul class="hours" id="hours"></ul>
+  </div>
+  <div class="box">
+    <h3>Adresse</h3>
+    <p>Akassato, quartier Sopa, non loin de l'église Sainte-Trinité, Abomey-Calavi.</p>
+    <p class="note">Livraison dans tout Abomey-Calavi et Cotonou. Frais selon la distance, annoncés lors de la confirmation.</p>
+  </div>
+  <div class="box">
+    <h3>Contact</h3>
+    <p>WhatsApp et appels : <a id="wa2" href="#"></a></p>
+    <p class="note">Paiement à la livraison : espèces ou Mobile Money.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span>© <span id="yr">2026</span> La Table de Calavi · Akassato, Abomey-Calavi</span>
+  <span>Site réalisé par Josmerry Oswald CARENA</span>
+  <details id="credits"><summary>Crédits photos</summary><p id="cred"></p></details>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ===== Réglages du restaurant ===== */
+const RESTO = { name:"La Table de Calavi", whatsapp:"2290149716765", show:"+229 01 49 71 67 65" };
+/* Photos : nom du fichier dans img/ (sans extension) et crédit. Sans photo, une illustration s'affiche. */
+const PHOTOS = {"amiwo": "amiwo.jpg", "akassa": "akassa.jpg", "igname": "igname.jpg", "gboma": "gboma.jpg", "atassi": "atassi.jpg", "rizpoulet": "rizpoulet.jpg", "rizgras": "rizgras.jpg", "cantonais": "cantonais.jpg", "bolo": "bolo.jpg", "spapoulet": "spapoulet.jpg", "couscous": "couscous.jpg", "demipoulet": "demipoulet.jpg", "poulet": "poulet.jpg", "poisson": "poisson.jpg", "brochettes": "brochettes.jpg", "chawarma": "chawarma.jpg", "agneau": "agneau.jpg", "alloco": "alloco.jpg", "frites": "frites.jpg", "attieke": "attieke.jpg", "bissap": "bissap.jpg", "gingembre": "gingembre.jpg", "ananas": "ananas.jpg", "beignets": "beignets.jpg", "fruits": "fruits.jpg", "crepes": "crepes.jpg", "salade": "salade.jpg", "soupe": "soupe.jpg", "crevettes": "crevettes.jpg", "event": "event.jpg", "hero": "poulet.jpg"};
+const CREDITS = ["Amiwô accompagné de la viande de poulet.jpg : Aimeabibis, CC BY-SA 4.0, Wikimedia Commons", "Akassa et monyo.jpg : Jolyane01, CC BY-SA 4.0, Wikimedia Commons", "Pounded Yam and Egusi Soup.jpg : Justdifference, CC BY-SA 4.0, Wikimedia Commons", "Gboma dessi.jpg : Popo le Chien, Domaine public, Wikimedia Commons", "Waakye in Ghana.jpg : Edithobayaa1, CC BY-SA 4.0, Wikimedia Commons", "Parboiled rice with chicken, peppers, cucurbita, peas and tomato.jpg : Petar Milošević, CC BY-SA 4.0, Wikimedia Commons", "Ghana Jollof Rice with Chicken.jpg : Queen Murja10, CC BY-SA 4.0, Wikimedia Commons", "Fried Rice 1 (Eggs & Vegetables).jpg : Gary Dee, CC BY-SA 4.0, Wikimedia Commons", "Spaghetti Bolognese - Figaros, Brighton 2023-10-06.jpg : Andy Li, CC0, Wikimedia Commons", "Chicken Spaghetti.jpg : Thisisthestoryofagirl, CC BY-SA 4.0, Wikimedia Commons", "Couscous with Chicken and Vegetable Stew.JPG : Miansari66, CC0, Wikimedia Commons", "Grilled chicken and fries.jpg : E4024, CC BY-SA 4.0, Wikimedia Commons", "Whole spiced chicken (roasted).jpg : Jameswasswa, CC BY-SA 4.0, Wikimedia Commons", "Grilled Tilapia 001.jpg : Amuzujoe, CC BY-SA 4.0, Wikimedia Commons", "Suya (827408387).jpg : usabin, CC BY 2.0, Wikimedia Commons", "Shawarma Sandwich.jpg : Siqbal, CC BY-SA 3.0, Wikimedia Commons", "Lamb chops on the barbecue 07.jpg : domdomegg, CC BY 4.0, Wikimedia Commons", "Aloko.jpg : Krista, CC BY 2.0, Wikimedia Commons", "Plate of chips at the Chalet Cafe, Cowfold, West Sussex, England.jpg : Acabashi, CC BY-SA 4.0, Wikimedia Commons", "Attiéké Bénin.jpg : Chado07, CC0, Wikimedia Commons", "Sobolo.jpg : Noahalorwu, CC BY-SA 4.0, Wikimedia Commons", "Jus de gingembre-2025.jpg : Cheikh cherif, CC BY-SA 4.0, Wikimedia Commons", "A glass of pineapple juice.jpg : Uthman salma, CC0, Wikimedia Commons", "Nigerian-puff-puff-recipe cropped.jpg : Afrolems, CC BY-SA 4.0, Wikimedia Commons", "Fruit Salad 4.jpg : Gaurav Dhwaj Khadka, CC BY-SA 4.0, Wikimedia Commons", "Belgian milk chocolate crêpe - Oui Crêperie 2025-06-18.jpg : Andy Li, CC0, Wikimedia Commons", "Mixed salad in Ankara.jpg : E4024, CC BY-SA 4.0, Wikimedia Commons", "Fish pepper soup.jpg : Salma kyari, CC BY-SA 4.0, Wikimedia Commons", "Crispy deep-fried prawn of Ulakan.JPG : SpartacksCompatriot, CC BY-SA 3.0, Wikimedia Commons", "Table decorations during reception.jpg : Jess Mann, CC BY-SA 4.0, Wikimedia Commons"];
+
+const SIDES = ["Alloco","Frites","Attiéké","Riz blanc","Igname frite"];
+const MENU = [
+  {id:"salade", cat:"Entrées", n:"Salade composée", d:"Crudités, œuf, avocat et vinaigrette maison", p:1500, c:["#3c9a52","#e23b2e"]},
+  {id:"soupe", cat:"Entrées", n:"Soupe de poisson épicée", d:"Bouillon pimenté au poisson frais et légumes", p:2500, c:["#c2401f","#e8b48a"]},
+  {id:"crevettes", cat:"Entrées", n:"Beignets de fruits de mer", d:"Crevettes et crabe frits, sauce pimentée maison", p:2500, c:["#d98a1c","#ff7a59"]},
+  {id:"amiwo", cat:"Plats béninois", n:"Amiwo au poulet", d:"Pâte de maïs à la tomate, poulet braisé, sauce pimentée", p:3000, c:["#b3261b","#8a4a1c"], chef:1},
+  {id:"akassa", cat:"Plats béninois", n:"Akassa et poisson frit", d:"Akassa, poisson frit croustillant, piment vert", p:2500, c:["#f1e9da","#d9a441"]},
+  {id:"igname", cat:"Plats béninois", n:"Igname pilée, sauce arachide", d:"Igname pilée moelleuse et sauce arachide à la viande", p:3500, c:["#f6f1e7","#b5652a"]},
+  {id:"gboma", cat:"Plats béninois", n:"Pâte de maïs, sauce gboma", d:"Sauce aux légumes verts, viande et poisson fumé", p:2500, c:["#efe6cf","#2e7d3a"]},
+  {id:"atassi", cat:"Plats béninois", n:"Atassi complet", d:"Riz et haricots, huile pimentée, œuf, poisson et gari", p:1500, c:["#e8dcc2","#7a3b22"]},
+  {id:"rizpoulet", cat:"Riz et pâtes", n:"Riz au poulet", d:"Riz parfumé, cuisse de poulet dorée et sauce tomate", p:3000, c:["#f3e6c8","#c77a3a"], chef:1},
+  {id:"rizgras", cat:"Riz et pâtes", n:"Riz au gras", d:"Riz cuit dans une sauce tomate épicée, légumes et poulet", p:3000, c:["#d9541f","#8a4a1c"]},
+  {id:"cantonais", cat:"Riz et pâtes", n:"Riz cantonais", d:"Riz sauté, œuf, petits pois, carottes et poulet", p:3500, c:["#f2d27a","#5aa04a"]},
+  {id:"bolo", cat:"Riz et pâtes", n:"Spaghetti bolognaise", d:"Spaghetti, sauce tomate à la viande hachée, fromage", p:3500, c:["#e8c27a","#b3261b"], chef:1},
+  {id:"spapoulet", cat:"Riz et pâtes", n:"Spaghetti au poulet", d:"Spaghetti sautés, émincé de poulet et légumes", p:3000, c:["#ecd08f","#c77a3a"]},
+  {id:"couscous", cat:"Riz et pâtes", n:"Couscous au poulet", d:"Semoule fine, légumes mijotés et poulet", p:3500, c:["#ead9a6","#c2401f"]},
+  {id:"demipoulet", cat:"Grillades", n:"Demi-poulet braisé", d:"Poulet mariné, grillé au feu de bois, avec un accompagnement au choix", p:4000, c:["#8a4a1c","#ffc533"], o:SIDES, chef:1},
+  {id:"poulet", cat:"Grillades", n:"Poulet braisé entier", d:"Pour 2 ou 3 personnes, avec un accompagnement au choix", p:7500, c:["#6e2e17","#ffc533"], o:SIDES},
+  {id:"poisson", cat:"Grillades", n:"Poisson braisé", d:"Bar ou carpe entier, oignons, tomates et accompagnement au choix", p:6000, c:["#6b6f75","#e23b2e"], o:SIDES},
+  {id:"brochettes", cat:"Grillades", n:"Brochettes de bœuf (4)", d:"Bœuf mariné aux épices, oignons grillés", p:2500, c:["#6e2e17","#d98a1c"]},
+  {id:"chawarma", cat:"Grillades", n:"Chawarma au poulet", d:"Pain libanais, poulet grillé, crudités et sauce ail", p:2000, c:["#e8c27a","#8a4a1c"]},
+  {id:"agneau", cat:"Grillades", n:"Côtelettes d'agneau", d:"Côtelettes grillées aux herbes, accompagnement au choix", p:6500, c:["#7a3b22","#3c9a52"], o:SIDES},
+  {id:"alloco", cat:"Accompagnements", n:"Alloco", d:"Bananes plantain frites", p:1000, c:["#ffc533","#d98a1c"]},
+  {id:"frites", cat:"Accompagnements", n:"Frites", d:"Pommes de terre frites maison", p:1000, c:["#f2d27a","#c99a3a"]},
+  {id:"attieke", cat:"Accompagnements", n:"Attiéké", d:"Semoule de manioc, oignons et tomates", p:1000, c:["#f4efe2","#e23b2e"]},
+  {id:"bissap", cat:"Boissons", n:"Bissap maison", d:"Jus d'hibiscus frais, 50 cl", p:700, c:["#8c0f2e","#d42a52"]},
+  {id:"gingembre", cat:"Boissons", n:"Jus de gingembre", d:"Gingembre frais et citron, 50 cl", p:700, c:["#e6c35a","#fff2c4"]},
+  {id:"ananas", cat:"Boissons", n:"Jus d'ananas frais", d:"Pressé à la commande, 50 cl", p:1000, c:["#ffd23f","#ff9f1c"]},
+  {id:"beignets", cat:"Desserts", n:"Beignets sucrés", d:"Beignets dorés (yovo doko), saupoudrés de sucre", p:1000, c:["#d99a3a","#fff"]},
+  {id:"fruits", cat:"Desserts", n:"Salade de fruits", d:"Ananas, mangue, papaye et menthe", p:1500, c:["#ffc533","#ff8a1c"]},
+  {id:"crepes", cat:"Desserts", n:"Crêpes au chocolat", d:"Deux crêpes maison, sauce chocolat", p:1500, c:["#e8c27a","#5a2e1a"]}
+];
+const CATS = ["Tous","Entrées","Plats béninois","Riz et pâtes","Grillades","Accompagnements","Boissons","Desserts"];
+const SIG = ["amiwo","demipoulet","bolo"];
+const PDJ = ["Riz au poulet","Amiwo au poulet","Spaghetti bolognaise","Igname pilée, sauce arachide","Riz au gras","Couscous au poulet","Poisson braisé"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F = n => n.toLocaleString('fr-FR').replace(/ | /g,' ') + ' F';
+const byId = id => MENU.find(m => m.id === id);
+
+/* illustration de secours : assiette dessinée */
+const art = (c, big) => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#2a1d15"/><circle cx="330" cy="40" r="90" fill="${c[1]}" opacity=".16"/><ellipse cx="206" cy="172" rx="150" ry="96" fill="#000" opacity=".35"/><ellipse cx="200" cy="160" rx="150" ry="96" fill="#fbf6ee"/><ellipse cx="200" cy="160" rx="118" ry="74" fill="none" stroke="#e3d6c3" stroke-width="3"/><path d="M110 170 C100 120 160 100 190 110 C220 90 270 104 272 140 C290 176 240 200 190 196 C150 200 116 194 110 170Z" fill="${c[0]}"/><ellipse cx="250" cy="170" rx="46" ry="28" fill="${c[1]}"/><circle cx="150" cy="130" r="10" fill="#fff" opacity=".3"/><g fill="#3c9a52"><path d="M206 150 l10 -16 l6 18z"/><path d="M186 162 l12 -10 l2 16z"/></g>${big?'':''}</svg>`;
+const pic = (key, c) => PHOTOS[key] ? `<img src="img/${esc(PHOTOS[key])}" alt="" loading="lazy">` : art(c || ["#b3261b","#ffc533"]);
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('tdc-cart2') || '{}') || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('tdc-cart2', JSON.stringify(cart)); } catch (e) {} };
+let cat = "Tous", query = "";
+const opt = {};
+
+const keyOf = (id, o) => o ? `${id}|${o}` : id;
+const qtyOf = id => Object.entries(cart).filter(([k]) => k.split('|')[0] === id).reduce((s,[,v]) => s+v, 0);
+
+const renderTabs = () => {
+  $('tabs').innerHTML = CATS.map(c => `<button type="button" role="tab" aria-selected="${c===cat}" class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+};
+const renderDishes = () => {
+  const qn = query.toLowerCase();
+  const list = MENU.filter(m => (cat === "Tous" || m.cat === cat) && (!qn || (m.n + ' ' + m.d).toLowerCase().includes(qn)));
+  $('dishes').innerHTML = list.length ? list.map(m => {
+    const o = m.o ? (opt[m.id] || m.o[0]) : '';
+    const q = cart[keyOf(m.id, o)] || 0;
+    return `<article class="dish"><div class="im">${pic(m.id, m.c)}${m.chef?'<span class="chef">Suggestion du chef</span>':''}</div><div class="bd"><h3>${m.n}</h3><p>${m.d}</p>${m.o?`<label class="sr" style="font-weight:500;font-size:13.5px">Accompagnement<select data-opt="${m.id}">${m.o.map(x => `<option${x===o?' selected':''}>${x}</option>`).join('')}</select></label>`:''}<div class="ft"><span class="price">${F(m.p)}</span><div class="qty">${q?`<button type="button" data-a="-" data-id="${m.id}" aria-label="Retirer ${m.n}">−</button><span>${q}</span>`:''}<button type="button" class="add" data-a="+" data-id="${m.id}" aria-label="Ajouter ${m.n}">+</button></div></div></div></article>`;
+  }).join('') : '<p class="none">Aucun plat ne correspond à votre recherche.</p>';
+};
+const renderSig = () => {
+  $('sig').innerHTML = SIG.map(id => { const m = byId(id); return `<article class="sc">${pic(m.id, m.c)}<div class="ov"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${F(m.p)}</span><button class="btn sun" style="min-height:44px;padding:0 18px" type="button" data-sig="${m.id}">Ajouter</button></div></div></article>`; }).join('');
+};
+
+const slots = () => {
+  const now = new Date(), opts = ['Dès que possible'];
+  for (let h = 11; h <= 23; h++) for (const mm of [0,30]) {
+    const t = new Date(now); t.setHours(h, mm, 0, 0);
+    if (t - now > 30*60000) opts.push(`${h} h${mm ? ' 30' : ''}`);
+  }
+  $('hr').innerHTML = opts.map(o => `<option>${o}</option>`).join('');
+};
+
+const items = () => Object.entries(cart).map(([k,q]) => { const [id,o] = k.split('|'); const m = byId(id); return m ? {k, m, o, q} : null; }).filter(Boolean);
+const msg = () => {
+  const it = items(), total = it.reduce((s,x) => s + x.m.p*x.q, 0);
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  return [
+    `*Nouvelle commande, ${RESTO.name}*`, ``,
+    `Nom : ${$('nm').value.trim()}`, `Téléphone : ${$('tel').value.trim()}`, `Mode : ${mode}`,
+    mode === 'Livraison' ? `Adresse : ${$('adr').value.trim()}` : null,
+    `Heure : ${$('hr').value}`, ``,
+    ...it.map(x => `• ${x.q} × ${x.m.n}${x.o ? ' (' + x.o + ')' : ''} = ${F(x.m.p*x.q)}`), ``,
+    `*Total : ${F(total)}* (hors livraison)`,
+    $('nt').value.trim() ? `Précisions : ${$('nt').value.trim()}` : null
+  ].filter(x => x !== null).join('\n');
+};
+
+const update = () => {
+  const it = items(), n = it.reduce((s,x) => s + x.q, 0), total = it.reduce((s,x) => s + x.m.p*x.q, 0);
+  $('count').textContent = n;
+  $('lines').innerHTML = it.length
+    ? it.map(x => `<li><span>${x.q} × ${x.m.n}${x.o ? ` <small>(${x.o})</small>` : ''}</span><span><b>${F(x.m.p*x.q)}</b><button type="button" data-del="${esc(x.k)}" aria-label="Supprimer ${x.m.n}">×</button></span></li>`).join('')
+    : '<li class="none">Votre panier est vide. Ajoutez un plat avec le bouton +.</li>';
+  $('total').textContent = F(total);
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  $('adrl').style.display = mode === 'Livraison' ? '' : 'none';
+  let e = '';
+  if (!n) e = 'Ajoutez au moins un plat.';
+  else if (!$('nm').value.trim()) e = 'Indiquez votre nom.';
+  else if ($('tel').value.replace(/\D/g,'').length < 8) e = 'Indiquez un numéro WhatsApp valide.';
+  else if (mode === 'Livraison' && !$('adr').value.trim()) e = 'Indiquez votre adresse ou quartier.';
+  $('send').setAttribute('aria-disabled', String(!!e));
+  $('send').href = e ? '#' : `https://wa.me/${RESTO.whatsapp}?text=${encodeURIComponent(msg())}`;
+  $('err').textContent = n && e ? e : '';
+  save();
+};
+
+let tt;
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1700); };
+const bump = () => { const b = $('count'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); };
+const add = (id, d) => {
+  const m = byId(id), o = m.o ? (opt[id] || m.o[0]) : '', k = keyOf(id, o);
+  cart[k] = Math.max(0, (cart[k] || 0) + d);
+  if (!cart[k]) delete cart[k];
+  if (d > 0) { toast(`${m.n}${o ? ' (' + o + ')' : ''} ajouté au panier`); bump(); }
+  renderDishes(); update();
+};
+
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; renderTabs(); renderDishes(); });
+$('q').addEventListener('input', e => { query = e.target.value.trim(); renderDishes(); });
+$('dishes').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  add(b.dataset.id, b.dataset.a === '+' ? 1 : -1);
+  const nb = document.querySelector(`#dishes button[data-id="${b.dataset.id}"][data-a="${b.dataset.a}"]`) || document.querySelector(`#dishes button[data-id="${b.dataset.id}"]`);
+  if (nb) nb.focus();
+});
+$('dishes').addEventListener('change', e => { const s = e.target.closest('select[data-opt]'); if (!s) return; opt[s.dataset.opt] = s.value; renderDishes(); });
+$('sig').addEventListener('click', e => { const b = e.target.closest('button[data-sig]'); if (b) add(b.dataset.sig, 1); });
+$('lines').addEventListener('click', e => { const b = e.target.closest('button[data-del]'); if (!b) return; delete cart[b.dataset.del]; renderDishes(); update(); });
+$('f').addEventListener('input', update);
+$('f').addEventListener('change', update);
+$('f').addEventListener('submit', e => e.preventDefault());
+for (const id of ['send','esend']) $(id).addEventListener('click', e => { if ($(id).getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+$('gocart').addEventListener('click', () => $('cart').scrollIntoView({behavior:'smooth', block:'start'}));
+
+/* demande de rappel événement */
+const evUpdate = () => {
+  const v = id => $(id).value.trim();
+  let e = '';
+  if (!v('en')) e = 'Indiquez votre nom.';
+  else if (v('et').replace(/\D/g,'').length < 8) e = 'Indiquez un numéro WhatsApp valide.';
+  $('eerr').textContent = (v('en') || v('et')) && e ? e : '';
+  $('esend').setAttribute('aria-disabled', String(!!e));
+  const m = [`*Nouvelle demande d'événement, ${RESTO.name}*`, ``, `${v('en')} souhaite être recontacté pour un événement.`, `Type : ${v('ety')}`, `Numéro : ${v('et')}`].join('\n');
+  $('esend').href = e ? '#' : `https://wa.me/${RESTO.whatsapp}?text=${encodeURIComponent(m)}`;
+};
+$('ef').addEventListener('input', evUpdate);
+$('ef').addEventListener('change', evUpdate);
+$('ef').addEventListener('submit', e => e.preventDefault());
+
+/* divers */
+const now = new Date(), today = (now.getDay() + 6) % 7;
+const DAYS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+$('hours').innerHTML = DAYS.map((d,i) => `<li class="${i===today?'today':''}"><span>${d}${i===today?' (aujourd\'hui)':''}</span><span>11 h à minuit</span></li>`).join('');
+const isOpen = now.getHours() >= 11;
+$('open').innerHTML = `<i style="${isOpen?'':'background:#ff8a6b'}"></i>${isOpen ? 'Ouvert maintenant, jusqu\'à minuit' : 'Fermé, ouverture à 11 h'}`;
+$('pdj').textContent = PDJ[today];
+$('wa2').href = `https://wa.me/${RESTO.whatsapp}`; $('wa2').textContent = RESTO.show;
+$('yr').textContent = now.getFullYear();
+const mqw = MENU.filter(m => m.cat !== 'Boissons' && m.cat !== 'Accompagnements').map(m => `<span>${m.n}</span>`).join('');
+$('mq').innerHTML = mqw + mqw;
+for (const el of document.querySelectorAll('[data-img]')) el.innerHTML = pic(el.dataset.img, el.dataset.img === 'hero' ? ["#b3261b","#8a4a1c"] : ["#ffc533","#b3261b"]);
+if (CREDITS.length) $('cred').textContent = CREDITS.join(' · ');
+
+renderTabs(); renderSig(); renderDishes(); slots(); update(); evUpdate();
+}
+</script>
+</body>
+</html>
