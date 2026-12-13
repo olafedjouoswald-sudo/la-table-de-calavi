@@ -54,7 +54,7 @@ img{max-width:100%;display:block}
 
 /* navigation */
 nav{position:sticky;top:0;z-index:20;background:rgba(255,250,243,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s}
-nav.sc{box-shadow:0 10px 30px -20px rgba(74,40,20,.4);border-color:var(--line)}
+nav.scrolled{box-shadow:0 10px 30px -20px rgba(74,40,20,.4);border-color:var(--line)}
 nav .in{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);max-width:none}
 .logo{font:700 22px var(--serif);text-decoration:none;margin-right:auto;flex:none;display:flex;align-items:center;gap:10px}
 .logo i{width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--sun) 0 75%,var(--red) 0);position:relative;flex:none;animation:spin 12s linear infinite}
@@ -779,7 +779,7 @@ if ('IntersectionObserver' in window) {
 } else document.querySelectorAll('.rv').forEach(el => el.classList.add('vis'));
 
 /* barre de navigation et progression */
-const onScroll = () => { const y = scrollY, h = document.documentElement.scrollHeight - innerHeight; $('nav').classList.toggle('sc', y > 10); $('prog').style.transform = `scaleX(${h > 0 ? y / h : 0})`; };
+const onScroll = () => { const y = scrollY, h = document.documentElement.scrollHeight - innerHeight; $('nav').classList.toggle('scrolled', y > 10); $('prog').style.transform = `scaleX(${h > 0 ? y / h : 0})`; };
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
 /* léger effet de profondeur sur la photo du haut */
