@@ -1014,7 +1014,7 @@ document.getElementById("exportBtn").addEventListener("click",()=>{
 });
 const themeBtn = document.getElementById("themeBtn");
 const savedTheme = (()=>{try{return localStorage.getItem("ec-theme")}catch(e){return null}})();
-if(savedTheme==="dark" || (!savedTheme && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.theme="dark";
+if(savedTheme==="dark") document.documentElement.dataset.theme="dark"; // clair par défaut
 themeBtn.addEventListener("click",()=>{
   const dark = document.documentElement.dataset.theme!=="dark";
   if(dark) document.documentElement.dataset.theme="dark"; else delete document.documentElement.dataset.theme;
