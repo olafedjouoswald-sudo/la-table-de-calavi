@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+ const prep=async p=>{await p.goto('http://localhost:8790/');await p.waitForTimeout(2500);
+   await p.evaluate(()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));});await p.waitForTimeout(600);};
+ let c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1.25,reducedMotion:'reduce'});let p=await c.newPage();await prep(p);
+ await p.screenshot({path:'v6/pf-d.jpg',type:'jpeg',quality:88});
+ await p.screenshot({path:'v6/pf-dfull.jpg',fullPage:true,type:'jpeg',quality:85});
+ await c.close();
+ c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2.5,isMobile:true,hasTouch:true,reducedMotion:'reduce'});p=await c.newPage();await prep(p);
+ await p.screenshot({path:'v6/pf-m.jpg',fullPage:true,type:'jpeg',quality:85});
+ await c.close();await b.close();})();
