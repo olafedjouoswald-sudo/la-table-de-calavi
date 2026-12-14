@@ -347,8 +347,8 @@ const D={
  p(lt,_,d){net($('pnet'),lt+6,.7);lines(this,lt);const r=$('prig');const p=oE(prog(lt,.0,1.0));
   r.style.transform=`translateY(${(1-p)*700}px) rotateX(${lerp(10,6,lt/d)}deg) rotateY(${lerp(28,12,io(lt/d))}deg) rotateZ(${lerp(-3,0,lt/d)}deg)`;
   $('pbr').style.transform='translateZ(-120px)';$('pph').style.transform=`translateZ(150px) translateY(${bob(lt,0,8)}px)`;
-  const sd=io(prog(lt,1.2,4.2));$('pds').style.transform=`translateY(${-sd*3050}px)`;
-  const sm=io(prog(lt,1.0,2.0))*.35+io(prog(lt,2.4,4.2))*.65;$('pms').style.transform=`translateY(${-sm*3400}px)`;
+  const sd=io(prog(lt,1.2,4.2));$('pds').style.transform=`translateY(${-sd*2100}px)`;
+  const sm=io(prog(lt,1.0,2.0))*.35+io(prog(lt,2.4,4.2))*.65;$('pms').style.transform=`translateY(${-sm*5050}px)`;
   pop($('pc3'),lt,1.4,{z:260,y:60,post:` translateY(${bob(lt,1)}px)`});pop($('pc1'),lt,2.1,{z:300,y:60,post:` translateY(${bob(lt,2)}px)`});pop($('pc2'),lt,2.8,{z:320,y:60,post:` translateY(${bob(lt,3)}px)`});},
  c(lt,_,d){lines(this,lt);const r=$('crig');const p=oE(prog(lt,.0,1.0));
   r.style.transform=`translateY(${(1-p)*700}px) rotateX(${lerp(10,6,lt/d)}deg) rotateY(${lerp(-30,-12,io(lt/d))}deg) rotateZ(${lerp(3,0,lt/d)}deg)`;
