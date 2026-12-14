@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électro Calavi · Tableau de bord des ventes</title>
+<meta name="description" content="Tableau de bord des ventes d'une boutique d'électroménager au Bénin (projet de démonstration, données fictives).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23257de0'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f5f7; --surface:#ffffff; --surface-2:#f7f8fa;
+  --ink:#191919; --ink-2:#666666; --ink-3:#8a8a8a;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --accent:#257de0; --accent-soft:rgba(37,125,224,.10);
+  --prev:#b5b5b5;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
+  --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+  --good-text:#006c10; --bad-text:#c22f30;
+  --st-good:#0aac23; --st-warn:#fbb315; --st-serious:#f18a59; --st-crit:#dc3c3d;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+  --radius:14px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface:#191919; --surface-2:#202020;
+  --ink:#efefef; --ink-2:#9c9c9c; --ink-3:#7a7a7a;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --accent:#338ced; --accent-soft:rgba(51,140,237,.14);
+  --prev:#5c5c5c;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
+  --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  --good-text:#53c556; --bad-text:#f07373;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+
+/* En-tête */
+header.top{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.logo svg{flex:none}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--ink-2);letter-spacing:0}
+.demo-badge{font-size:12px;font-weight:500;color:var(--ink-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible,.cat-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn{padding:8px}
+
+/* Filtres */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:20px 0 6px}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.seg button:hover{background:var(--surface-2);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.select{position:relative}
+.select select{appearance:none;-webkit-appearance:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 34px 8px 12px;font-size:13px;font-weight:500;cursor:pointer}
+.select::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.range-note{color:var(--ink-2);font-size:13px;margin-left:auto}
+.chip-reset{border:0;background:var(--accent-soft);color:var(--accent);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;display:none}
+
+/* Grille */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:14px 0 16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0;transition:opacity .2s}
+.card h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.005em}
+.card .sub{color:var(--ink-2);font-size:12.5px;margin:2px 0 0}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card-head .grow{flex:1;min-width:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+
+/* KPI */
+.kpi .label{color:var(--ink-2);font-size:13px;font-weight:500}
+.kpi .value{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:6px;white-space:nowrap}
+.kpi .value .unit{font-size:15px;font-weight:500;color:var(--ink-2);margin-left:4px}
+.kpi.hero .value{font-size:48px;line-height:1.05}
+.kpi.hero .value .unit{font-size:20px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;margin-top:8px}
+.delta.up{color:var(--good-text)}.delta.down{color:var(--bad-text)}.delta.flat{color:var(--ink-2)}
+.delta .vs{color:var(--ink-2);font-weight:400}
+.kpi .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.spark{display:block}
+.kpi.hero{display:flex;flex-direction:column;justify-content:space-between}
+
+/* Légendes */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key-line{width:14px;height:2px;border-radius:2px;display:inline-block}
+.key-rect{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Graphique principal */
+.chart{position:relative;width:100%}
+.chart svg{display:block;overflow:visible}
+.axis-text{fill:var(--ink-2);font-size:11.5px;font-variant-numeric:tabular-nums}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.14);border-radius:10px;padding:9px 11px;font-size:12.5px;min-width:150px;opacity:0;transition:opacity .08s;max-width:280px}
+.tip.on{opacity:1}
+.tip .t{color:var(--ink-2);font-size:12px;margin-bottom:5px}
+.tip .r{display:flex;align-items:center;gap:8px;margin-top:3px}
+.tip .r b{font-weight:600;font-variant-numeric:tabular-nums}
+.tip .r .n{color:var(--ink-2)}
+.tip .key-line{width:12px}
+
+/* Catégories */
+.cat-list{display:flex;flex-direction:column;gap:6px}
+.cat-row{display:grid;grid-template-columns:168px 1fr;align-items:center;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:8px;cursor:pointer;border:0;background:transparent;text-align:left;width:calc(100% + 16px)}
+.cat-row:hover{background:var(--surface-2)}
+.cat-row.dim{opacity:.45}
+.cat-row .nm{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-row .nm small{display:block;color:var(--ink-2);font-weight:400;font-size:11.5px}
+.bar-track{display:flex;align-items:center;gap:8px;min-width:0}
+.bar{height:16px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px;transition:width .35s ease}
+.bar-val{font-size:12.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Paiements */
+.segbar{display:flex;gap:2px;height:28px;margin:4px 0 12px}
+.segbar div{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:12px;font-weight:600;color:#fff;overflow:hidden;white-space:nowrap;min-width:0;transition:flex-basis .35s ease;cursor:default}
+.segbar div:hover{filter:brightness(1.08)}
+.pay-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.pay-table td{padding:6px 0;border-top:1px solid var(--grid)}
+.pay-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pay-table td.num.m{color:var(--ink-2)}
+
+/* Objectifs */
+.goal{padding:10px 0;border-top:1px solid var(--grid)}
+.goal:first-child{border-top:0;padding-top:2px}
+.goal .row1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.goal .row1 b{font-weight:600}
+.goal .row1 span{color:var(--ink-2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:8px;border-radius:999px;background:var(--accent-soft);margin:8px 0 6px;overflow:visible}
+.meter .fill{height:100%;border-radius:999px;background:var(--accent);max-width:100%}
+.meter .pace{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink-2);border-radius:1px}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink-2)}
+.status i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.goal .row2{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
+
+/* Points clés */
+.insights{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.insights li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:13.5px;line-height:1.5}
+.insights .ic{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.insights b{font-weight:600}
+
+/* Heatmap */
+.heat{display:grid;gap:3px;font-size:11.5px}
+.heat .hl{color:var(--ink-2);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.heat .hh{color:var(--ink-2);text-align:center;font-variant-numeric:tabular-nums}
+.heat .cell{height:26px;border-radius:4px;cursor:default;transition:transform .1s}
+.heat .cell:hover{outline:2px solid var(--ink);outline-offset:-1px}
+.heat-legend{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:12px;margin-top:12px}
+.heat-legend .sw{display:flex;gap:2px}
+.heat-legend .sw i{width:18px;height:10px;border-radius:2px;display:block}
+
+/* Tableaux */
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th{text-align:left;font-weight:500;color:var(--ink-2);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+table.data td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:middle}
+table.data tr:last-child td{border-bottom:0}
+table.data .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data th.num{text-align:right}
+table.data tbody tr:hover td{background:var(--surface-2)}
+.rank{color:var(--ink-3);font-variant-numeric:tabular-nums;width:22px}
+.minibar{height:6px;border-radius:0 3px 3px 0;background:var(--s1);opacity:.85}
+.muted{color:var(--ink-2)}
+.tag{display:inline-block;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);white-space:nowrap}
+.pill-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill-status svg{flex:none}
+.table-scroll{overflow-x:auto;margin:0 -20px;padding:0 20px}
+.avatar{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:600;color:#fff;background:var(--accent);flex:none}
+.who{display:flex;align-items:center;gap:10px}
+.who small{display:block;color:var(--ink-2);font-size:11.5px}
+.search{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px 8px 34px;font-size:13px;width:240px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3 3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%}
+.more{display:flex;justify-content:center;padding-top:12px}
+.empty{color:var(--ink-2);text-align:center;padding:24px 0}
+
+footer{color:var(--ink-2);font-size:12.5px;padding:8px 0 36px;text-align:center}
+footer b{color:var(--ink);font-weight:600}
+
+@media (max-width:1100px){
+  .c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.c6{grid-column:span 12}
+  .kpi-hero{grid-column:span 12}
+}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  .kpi.c3{grid-column:span 6;padding:14px}
+  .kpi .value{font-size:22px}.kpi .value .unit{font-size:12px}
+  .kpi .delta .vs{display:none}
+  .kpi.hero .spark{width:100%}
+  .hide-sm{display:none}
+  .grid{gap:12px}
+  .demo-badge,.btn .lbl{display:none}
+  .kpi.hero .value{font-size:38px}
+  .range-note{margin-left:0;width:100%}
+  .cat-row{grid-template-columns:120px 1fr}
+  .search{width:100%}
+  .card{padding:16px}
+  .table-scroll{margin:0 -16px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M18 5 9 18h6l-2 9 10-14h-6z" fill="#fff"/></svg>
+      <div>Électro Calavi<small>Tableau de bord des ventes</small></div>
+    </div>
+    <span class="demo-badge">Projet de démonstration · données fictives</span>
+    <div class="spacer"></div>
+    <button class="btn" id="exportBtn" title="Exporter les ventes filtrées en CSV">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span class="lbl">Exporter CSV</span>
+    </button>
+    <button class="btn icon-btn" id="themeBtn" aria-label="Changer de thème" title="Mode clair / sombre">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="filters" role="toolbar" aria-label="Filtres">
+    <div class="seg" id="periodSeg" role="group" aria-label="Période">
+      <button data-p="7">7 jours</button>
+      <button data-p="30">30 jours</button>
+      <button data-p="90">90 jours</button>
+      <button data-p="ytd">Cette année</button>
+      <button data-p="365">12 mois</button>
+    </div>
+    <label class="select"><span class="sr" hidden>Boutique</span><select id="storeSel" aria-label="Boutique"></select></label>
+    <label class="select"><span class="sr" hidden>Catégorie</span><select id="catSel" aria-label="Catégorie"></select></label>
+    <button class="chip-reset" id="resetBtn">Réinitialiser les filtres</button>
+    <div class="range-note" id="rangeNote"></div>
+  </div>
+
+  <section class="grid" id="dash">
+    <!-- KPI -->
+    <div class="card kpi hero c6 kpi-hero" id="kpiCA"></div>
+    <div class="card kpi c3" id="kpiMarge"></div>
+    <div class="card kpi c3" id="kpiVentes"></div>
+    <div class="card kpi c3" id="kpiPanier"></div>
+    <div class="card kpi c3" id="kpiArticles"></div>
+    <div class="card kpi c3" id="kpiMomo"></div>
+    <div class="card kpi c3" id="kpiWeb"></div>
+
+    <!-- Évolution -->
+    <div class="card c8">
+      <div class="card-head">
+        <div class="grow">
+          <h2>Évolution du chiffre d'affaires</h2>
+          <p class="sub" id="trendSub"></p>
+        </div>
+        <div class="seg" id="trendMode" role="group" aria-label="Affichage">
+          <button data-m="total" aria-pressed="true">Total</button>
+          <button data-m="stores">Par boutique</button>
+        </div>
+      </div>
+      <div class="legend" id="trendLegend"></div>
+      <div class="chart" id="trendChart" style="height:300px;margin-top:10px"></div>
+    </div>
+
+    <!-- Points clés -->
+    <div class="card c4">
+      <div class="card-head"><div class="grow"><h2>À retenir</h2><p class="sub">Résumé calculé automatiquement sur la période</p></div></div>
+      <ul class="insights" id="insights"></ul>
+    </div>
+
+    <!-- Catégories -->
+    <div class="card c7">
+      <div class="card-head"><div class="grow"><h2>Chiffre d'affaires par catégorie</h2><p class="sub">Cliquez sur une catégorie pour filtrer tout le tableau de bord</p></div></div>
+      <div class="cat-list" id="catList"></div>
+    </div>
+
+    <!-- Paiements -->
+    <div class="card c5">
+      <div class="card-head"><div class="grow"><h2>Moyens de paiement</h2><p class="sub">Part du chiffre d'affaires encaissé</p></div></div>
+      <div class="segbar" id="payBar" role="img"></div>
+      <div class="legend" id="payLegend"></div>
+      <table class="pay-table" id="payTable"></table>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card c6">
+      <div class="card-head"><div class="grow"><h2>Affluence par jour et par heure</h2><p class="sub">Nombre de ventes, toutes semaines de la période confondues</p></div></div>
+      <div class="heat" id="heat"></div>
+      <div class="heat-legend" id="heatLegend"></div>
+    </div>
+
+    <!-- Objectifs -->
+    <div class="card c6">
+      <div class="card-head"><div class="grow"><h2>Objectifs de décembre 2026</h2><p class="sub" id="goalSub">CA du 1er au 13 décembre, toutes catégories. Le trait marque le rythme attendu au 13.</p></div></div>
+      <div id="goals"></div>
+    </div>
+
+    <!-- Top produits -->
+    <div class="card c7">
+      <div class="card-head"><div class="grow"><h2>Meilleures ventes</h2><p class="sub">Les 8 produits qui rapportent le plus sur la période</p></div></div>
+      <div class="table-scroll"><table class="data" id="topTable"></table></div>
+    </div>
+
+    <!-- Vendeurs -->
+    <div class="card c5">
+      <div class="card-head"><div class="grow"><h2>Équipe de vente</h2><p class="sub">Classement par chiffre d'affaires</p></div></div>
+      <div class="table-scroll"><table class="data" id="sellerTable"></table></div>
+    </div>
+
+    <!-- Stock -->
+    <div class="card c12">
+      <div class="card-head"><div class="grow"><h2>Alertes de stock</h2><p class="sub" id="stockSub">Produits à réapprovisionner, classés par urgence (stock actuel comparé aux ventes des 30 derniers jours)</p></div></div>
+      <div class="table-scroll"><table class="data" id="stockTable"></table></div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="card c12">
+      <div class="card-head">
+        <div class="grow"><h2>Dernières ventes</h2><p class="sub" id="txSub"></p></div>
+        <input class="search" id="txSearch" type="search" placeholder="Rechercher un produit, un vendeur…" aria-label="Rechercher dans les ventes">
+      </div>
+      <div class="table-scroll"><table class="data" id="txTable"></table></div>
+      <div class="more"><button class="btn" id="moreBtn">Afficher plus</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Électro Calavi</b> est une enseigne fictive : toutes les ventes sont générées pour la démonstration.<br>
+  Projet réalisé par <b>CARENA Josmerry Oswald</b> · HTML, CSS et JavaScript, sans bibliothèque.
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   1. Référentiel : boutiques, catégories, produits
+   ========================================================= */
+const STORES = [
+  {id:"cot", name:"Cotonou – Ganhi",      short:"Cotonou",    lambda:7.2, slot:1, sellers:["Fifamè Adjovi","Gildas Kpossou","Mireille Tossou"]},
+  {id:"cal", name:"Calavi – Zopah",       short:"Calavi",     lambda:5.8, slot:2, sellers:["Afiavi Houngbo","Romaric Dossou"]},
+  {id:"pno", name:"Porto-Novo – Ouando",  short:"Porto-Novo", lambda:3.9, slot:3, sellers:["Sèna Bocovo","Koffi Agbodjan"]},
+  {id:"web", name:"En ligne – WhatsApp",  short:"En ligne",   lambda:2.4, slot:4, sellers:["Prisca Gnonlonfoun"]},
+];
+const CATS = [
+  {id:"froid",   name:"Froid",                     base:1.00, cost:.78, season:[1.2,1.45,1.65,1.6,1.35,1.0,.8,.8,.9,1.0,1.1,1.3]},
+  {id:"clim",    name:"Climatisation et ventilation", base:1.10, cost:.75, season:[1.1,1.7,2.1,1.95,1.4,.8,.6,.6,.7,.9,1.0,1.1]},
+  {id:"tv",      name:"TV et audio",               base:.90,  cost:.82, season:[1,1,1,1,1,1,1,1,1,1,1.05,1.25]},
+  {id:"cuisine", name:"Cuisine",                   base:.85,  cost:.74, season:[.9,.9,1,1,1.05,1,1,1,1.1,1,1.05,1.35]},
+  {id:"petit",   name:"Petit électroménager",      base:1.15, cost:.62, season:[1,1,1,1,1,1,1,1,1.25,1.05,1,1.2]},
+  {id:"energie", name:"Énergie et solaire",        base:.80,  cost:.72, season:[1,1.1,1.25,1.25,1.1,1,.95,.95,1,1,1,1.05]},
+];
+const CAT = Object.fromEntries(CATS.map(c=>[c.id,c]));
+const PRODUCTS = [
+  ["Réfrigérateur 1 porte 120 L","froid",145000,3],
+  ["Réfrigérateur 2 portes 260 L","froid",295000,2.4],
+  ["Réfrigérateur américain 500 L","froid",690000,.45],
+  ["Congélateur coffre 200 L","froid",215000,3.2],
+  ["Congélateur coffre 350 L","froid",310000,1.6],
+  ["Fontaine à eau fraîche","froid",85000,1.4],
+  ["Ventilateur sur pied 16 pouces","clim",22500,6],
+  ["Ventilateur mural 18 pouces","clim",26000,3],
+  ["Ventilateur rechargeable","clim",38000,3.2],
+  ["Climatiseur split 1 CV","clim",235000,1.8],
+  ["Climatiseur split 1,5 CV","clim",295000,1.3],
+  ["Climatiseur split 2 CV inverter","clim",420000,.6],
+  ["Téléviseur 32 pouces HD","tv",95000,2.6],
+  ["Téléviseur 43 pouces Smart TV","tv",185000,2.2],
+  ["Téléviseur 55 pouces 4K","tv",340000,.95],
+  ["Barre de son 2.1","tv",68000,1.2],
+  ["Décodeur TNT et antenne","tv",18000,2.4],
+  ["Cuisinière 4 feux gaz avec four","cuisine",175000,1.5],
+  ["Micro-ondes 25 L","cuisine",58000,2],
+  ["Mixeur blender 1,5 L","cuisine",19500,4],
+  ["Machine à laver 7 kg","cuisine",265000,.9],
+  ["Friteuse électrique","cuisine",32000,1.5],
+  ["Fer à repasser vapeur","petit",11500,5],
+  ["Bouilloire électrique 1,7 L","petit",9500,5],
+  ["Plaque chauffante 2 feux","petit",14000,3],
+  ["Sèche-cheveux","petit",12500,2],
+  ["Stabilisateur 2 000 VA","energie",27000,3.5],
+  ["Groupe électrogène 3 kVA","energie",330000,.7],
+  ["Kit solaire 300 W avec batterie","energie",245000,.8],
+  ["Onduleur 1 500 VA","energie",115000,1],
+  ["Multiprise parafoudre","energie",6500,6],
+].map((p,i)=>({id:i,name:p[0],cat:p[1],price:p[2],pop:p[3]}));
+const PAYS = [
+  {id:"cash", name:"Espèces",          slot:5},
+  {id:"mtn",  name:"MTN Mobile Money", slot:6},
+  {id:"moov", name:"Moov Money",       slot:7},
+  {id:"card", name:"Carte ou virement",slot:8},
+];
+
+/* =========================================================
+   2. Génération des ventes (aléatoire mais reproductible)
+   ========================================================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(45);
+function poisson(l){let L=Math.exp(-l),k=0,p=1;do{k++;p*=rnd()}while(p>L);return k-1}
+function pickW(items,wf){let s=0;const w=items.map(x=>{const v=wf(x);s+=v;return v});let r=rnd()*s;for(let i=0;i<items.length;i++){r-=w[i];if(r<=0)return items[i]}return items[items.length-1]}
+
+const DAY = 864e5;
+const T0 = Date.UTC(2024,11,1);            // 1er décembre 2024
+const TODAY = Date.UTC(2026,11,14);        // 14 décembre 2026 (aujourd'hui)
+const LAST = Math.round((TODAY-T0)/DAY)-1; // dernier jour complet : 13 décembre 2026
+const dateOf = d => new Date(T0+d*DAY);
+const dayOf = (y,m,dd) => Math.round((Date.UTC(y,m,dd)-T0)/DAY);
+
+// Évènements qui font bouger les ventes de téléviseurs
+const TV_BOOSTS = [
+  [dayOf(2025,11,8), dayOf(2026,0,18), 1.7],  // Coupe d'Afrique des nations 2025 (Maroc)
+  [dayOf(2026,4,25), dayOf(2026,6,19), 1.8],  // Coupe du monde 2026
+];
+const HOURS = [8,9,10,11,12,13,14,15,16,17,18,19,20];
+const HOUR_W_SHOP = [.45,.85,1.15,1.2,1.0,.7,.7,.95,1.15,1.3,1.05,.45,0];
+const HOUR_W_WEB  = [.5,.8,.9,1,1,.9,.9,1,1.05,1.15,1.25,1.2,.9];
+const DOW_SHOP = [.3,.9,.95,.95,1.0,1.15,1.45]; // dim, lun … sam
+const DOW_WEB  = [.85,1,1,1,1,1.05,1.1];
+
+const TX = [];
+(function generate(){
+  let seq = 0;
+  for(let d=0; d<=LAST; d++){
+    const dt = dateOf(d), m = dt.getUTCMonth(), dom = dt.getUTCDate(), dow = dt.getUTCDay(), y = dt.getUTCFullYear();
+    const holiday = (m===0&&dom===1)||(m===11&&dom===25)||(m===7&&dom===1)||(m===0&&dom===10);
+    const progress = d/LAST;                                  // 0 → 1 sur deux ans
+    const payday = (dom>=25||dom<=4) ? 1.15 : 1;
+    const fetes = (m===11&&dom>=15&&dom<=24) ? 1.3 : 1;
+    const catW = {};
+    for(const c of CATS){
+      let w = c.base*c.season[m];
+      if(c.id==="tv") for(const [a,b,f] of TV_BOOSTS) if(d>=a&&d<=b) w*=f;
+      catW[c.id]=w;
+    }
+    for(const s of STORES){
+      const web = s.id==="web";
+      if(holiday && !web) continue;
+      const growth = web ? 1+progress*0.75 : 1+progress*0.16;
+      const lam = s.lambda*growth*(web?DOW_WEB[dow]:DOW_SHOP[dow])*payday*fetes*(0.9+rnd()*0.2);
+      const n = poisson(lam);
+      for(let k=0;k<n;k++){
+        const c = pickW(CATS, c=>catW[c.id]);
+        const p = pickW(PRODUCTS.filter(p=>p.cat===c.id), p=>p.pop);
+        let qty = 1;
+        if(p.price<30000){const r=rnd(); qty = r<.68?1:r<.9?2:3;}
+        const inflation = y===2026 ? 1.03 : 1;
+        let unit = Math.round(p.price*inflation/500)*500;
+        const r = rnd(); const disc = r<.05?.10 : r<.2?.05 : 0;
+        const amount = Math.round(unit*qty*(1-disc)/500)*500;
+        const cost = Math.round(p.price*inflation*qty*CAT[p.cat].cost*(0.97+rnd()*0.06));
+        let hi;
+        if(!web && dow===0){ hi = 2+Math.floor(rnd()*5); } // dimanche : 10 h – 14 h
+        else hi = HOURS.indexOf(pickW(HOURS, h=>(web?HOUR_W_WEB:HOUR_W_SHOP)[HOURS.indexOf(h)]));
+        const big = amount>=200000;
+        const momoTrend = progress*0.08;
+        const pw = web ? [.08,.6+momoTrend,.27,.05] : big ? [.42,.22+momoTrend,.08,.28] : [.5-momoTrend,.33+momoTrend,.13,.04];
+        const pay = pickW([0,1,2,3], i=>pw[i]);
+        const seller = s.sellers[Math.floor(rnd()*s.sellers.length)];
+        seq++;
+        TX.push({d, h:HOURS[hi], min:Math.floor(rnd()*60), store:s.id, cat:p.cat, pid:p.id, qty, amount, cost, pay, seller, disc, n:seq});
+      }
+    }
+  }
+  TX.sort((a,b)=>a.d-b.d || a.h-b.h || a.min-b.min);
+  const cnt={}; TX.forEach(t=>{const dt=dateOf(t.d); const k=String(dt.getUTCFullYear()).slice(2)+String(dt.getUTCMonth()+1).padStart(2,"0"); cnt[k]=(cnt[k]||0)+1; t.ref="FAC-"+k+"-"+String(cnt[k]).padStart(4,"0")});
+})();
+
+// Stock actuel par boutique physique (la vente en ligne est servie par l'entrepôt de Cotonou)
+const STOCK = (function(){
+  const out = {}; const from = LAST-29;
+  const sold = {}; for(const s of STORES) sold[s.id]=new Array(PRODUCTS.length).fill(0);
+  for(const t of TX) if(t.d>=from) sold[t.store][t.pid]+=t.qty;
+  for(const s of STORES){ if(s.id==="web") continue;
+    out[s.id] = PRODUCTS.map(p=>{
+      let q30 = sold[s.id][p.id] + (s.id==="cot" ? sold.web[p.id] : 0);
+      const perDay = q30/30;
+      const r = rnd();
+      let days = r<.06 ? 0 : r<.22 ? 2+rnd()*8 : 14+rnd()*45;
+      let stock = Math.round(perDay*days);
+      if(r>=.06 && stock===0) stock = 1+Math.floor(rnd()*4);
+      const seuil = Math.max(2, Math.ceil(perDay*12));
+      return {pid:p.id, stock, perDay, seuil, store:s.id};
+    });
+  }
+  return out;
+})();
+
+/* =========================================================
+   3. Formats
+   ========================================================= */
+const nf = new Intl.NumberFormat("fr-FR");
+const nf1 = new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1});
+const fcfa = v => nf.format(Math.round(v))+" FCFA";
+function compact(v){
+  const a=Math.abs(v);
+  if(a>=1e9) return nf1.format(v/1e9)+" Md";
+  if(a>=1e6) return nf1.format(v/1e6)+" M";
+  if(a>=1e4) return nf.format(Math.round(v/1e3))+" k";
+  return nf.format(Math.round(v));
+}
+const pct = (v,d=1) => new Intl.NumberFormat("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v*100)+" %";
+const MOIS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const MOIS_L = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const JOURS_C = ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+const fDay = d => {const x=dateOf(d);return x.getUTCDate()+" "+MOIS[x.getUTCMonth()]};
+const fDayY = d => {const x=dateOf(d);return x.getUTCDate()+" "+MOIS[x.getUTCMonth()]+" "+x.getUTCFullYear()};
+const fFull = d => {const x=dateOf(d);return JOURS[x.getUTCDay()]+" "+x.getUTCDate()+" "+MOIS_L[x.getUTCMonth()]+" "+x.getUTCFullYear()};
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el = (tag, attrs={}, ...kids) => {const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k==="style")e.style.cssText=attrs[k];else if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k])}for(const c of kids)e.append(c);return e};
+const svgEl = (tag, attrs={}) => {const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+const initials = n => n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+
+/* =========================================================
+   4. État et sélection
+   ========================================================= */
+const state = {period:"30", store:"all", cat:"all", mode:"total", search:"", shown:12};
+
+function ranges(){
+  const end = LAST; let start, pStart, pEnd, label, prevLabel;
+  if(state.period==="ytd"){
+    start = dayOf(2026,0,1); pStart = dayOf(2025,0,1); pEnd = dayOf(2025,11,13);
+    label = "du 1er janvier au 13 décembre 2026"; prevLabel = "même période 2025";
+  } else {
+    const n = +state.period; start = end-n+1; pEnd = start-1; pStart = pEnd-n+1;
+    label = "du "+fDayY(start)+" au "+fDayY(end); prevLabel = "période précédente";
+  }
+  return {start,end,pStart,pEnd,label,prevLabel,len:end-start+1};
+}
+function select(a,b,opts={}){
+  const st = opts.ignoreStore ? "all" : state.store, ct = opts.ignoreCat ? "all" : state.cat;
+  return TX.filter(t=>t.d>=a&&t.d<=b&&(st==="all"||t.store===st)&&(ct==="all"||t.cat===ct));
+}
+function totals(arr){
+  let ca=0,cost=0,qty=0,momo=0,web=0;
+  for(const t of arr){ca+=t.amount;cost+=t.cost;qty+=t.qty;if(t.pay===1||t.pay===2)momo+=t.amount;if(t.store==="web")web+=t.amount}
+  return {ca,cost,marge:ca-cost,n:arr.length,qty,panier:arr.length?ca/arr.length:0,momo:ca?momo/ca:0,web:ca?web/ca:0,tauxMarge:ca?(ca-cost)/ca:0};
+}
+function buckets(r){
+  // jour par jour jusqu'à 90 jours, puis semaine par semaine
+  // les semaines sont calées sur le dernier jour, la semaine incomplète du début est ignorée
+  const size = r.len>90 ? 7 : 1;
+  const n = Math.floor(r.len/size);
+  const first = r.end-n*size+1, pFirst = r.pEnd-n*size+1;
+  return {size,n,first,idx:d=>Math.floor((d-first)/size),pidx:d=>Math.floor((d-pFirst)/size)};
+}
+
+/* =========================================================
+   5. Rendu
+   ========================================================= */
+const tip = document.getElementById("tip");
+function showTip(evt, title, rows){
+  tip.replaceChildren(el("div",{class:"t",text:title}));
+  for(const r of rows){
+    const row = el("div",{class:"r"});
+    if(r.color) row.append(el("span",{class:r.rect?"key-rect":"key-line",style:"background:"+r.color+(r.dashed?";background:repeating-linear-gradient(90deg,"+r.color+" 0 4px,transparent 4px 6px)":"")}));
+    row.append(el("b",{text:r.v}), el("span",{class:"n",text:r.n||""}));
+    tip.append(row);
+  }
+  tip.classList.add("on");
+  const x = evt.clientX, y = evt.clientY, w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x+14, top = y+14;
+  if(left+w>innerWidth-8) left = x-w-14;
+  if(top+h>innerHeight-8) top = y-h-14;
+  tip.style.left = Math.max(8,left)+"px"; tip.style.top = Math.max(8,top)+"px";
+}
+const hideTip = () => tip.classList.remove("on");
+
+function deltaEl(cur, prev, label, invert=false){
+  const span = el("div",{class:"delta"});
+  if(!prev){ span.classList.add("flat"); span.append(el("span",{class:"vs",text:"pas de comparaison possible"})); return span; }
+  const d = (cur-prev)/prev; const up = d>=0;
+  const good = invert ? !up : up;
+  span.classList.add(Math.abs(d)<0.005?"flat":good?"up":"down");
+  const arrow = Math.abs(d)<0.005 ? "→" : up ? "▲" : "▼";
+  span.append(el("span",{text:arrow+" "+(up?"+":"−")+pct(Math.abs(d)).replace(" %"," %")}), el("span",{class:"vs",text:" vs "+label}));
+  return span;
+}
+function sparkline(values, w=120, h=36){
+  const svg = svgEl("svg",{width:w,height:h,class:"spark","aria-hidden":"true"});
+  if(values.length<2) return svg;
+  const max = Math.max(...values)||1, min = Math.min(...values);
+  const x = i => 2+i*(w-6)/(values.length-1), y = v => h-3-(v-min)/((max-min)||1)*(h-8);
+  const d = values.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  svg.append(svgEl("path",{d,fill:"none",stroke:cssVar("--ink-3"),"stroke-width":1.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  const li = values.length-1;
+  svg.append(svgEl("circle",{cx:x(li),cy:y(values[li]),r:3.5,fill:cssVar("--accent"),stroke:cssVar("--surface"),"stroke-width":2}));
+  return svg;
+}
+
+function renderKPIs(cur, prev, r, series){
+  const kp = (id, label, value, unit, c, p, opts={}) => {
+    const box = document.getElementById(id); box.replaceChildren();
+    box.append(el("div",{class:"label",text:label}));
+    const v = el("div",{class:"value"}); v.append(document.createTextNode(value)); if(unit) v.append(el("span",{class:"unit",text:unit}));
+    const foot = el("div",{class:"foot"});
+    const left = el("div"); left.append(v, deltaEl(c,p,r.prevLabel,opts.invert));
+    foot.append(left);
+    if(opts.spark) foot.append(opts.spark);
+    box.append(foot);
+  };
+  const spark = series ? sparkline(series, 220, 56) : null;
+  kp("kpiCA","Chiffre d'affaires", nf.format(Math.round(cur.ca)), "FCFA", cur.ca, prev.ca, {spark});
+  kp("kpiMarge","Marge brute", compact(cur.marge), "FCFA", cur.marge, prev.marge);
+  const m = document.querySelector("#kpiMarge .label"); m.textContent = "Marge brute · "+pct(cur.tauxMarge)+" du CA";
+  kp("kpiVentes","Nombre de ventes", nf.format(cur.n), "", cur.n, prev.n);
+  kp("kpiPanier","Panier moyen", compact(cur.panier), "FCFA", cur.panier, prev.panier);
+  kp("kpiArticles","Articles vendus", nf.format(cur.qty), "", cur.qty, prev.qty);
+  kp("kpiMomo","Payé par Mobile Money", pct(cur.momo), "", cur.momo, prev.momo);
+  kp("kpiWeb","Part de la vente en ligne", pct(cur.web), "", cur.web, prev.web);
+  if(state.store!=="all"){
+    const w = document.querySelector("#kpiWeb"); w.style.opacity=.5;
+    w.querySelector(".delta").replaceChildren(el("span",{class:"vs",text:"toutes boutiques uniquement"}));
+  } else document.querySelector("#kpiWeb").style.opacity=1;
+}
+
+function niceTicks(max, count=4){
+  if(max<=0) return [0,1];
+  const raw = max/count, mag = Math.pow(10,Math.floor(Math.log10(raw))), n = raw/mag;
+  const step = (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
+  const t=[]; for(let v=0; v<=max+step*0.001; v+=step) t.push(v);
+  if(t[t.length-1]<max) t.push(t[t.length-1]+step);
+  return t;
+}
+
+function renderTrend(cur, r){
+  const box = document.getElementById("trendChart"); box.replaceChildren();
+  const W = box.clientWidth, H = box.clientHeight, M = {l:52,r:14,t:12,b:28};
+  const B = buckets(r);
+  const series = [];
+  if(state.mode==="total"){
+    const c = new Array(B.n).fill(0), p = new Array(B.n).fill(0);
+    for(const t of cur){const i=B.idx(t.d); if(i>=0) c[i]+=t.amount}
+    for(const t of select(r.pStart,r.pEnd)){const i=B.pidx(t.d); if(i>=0&&i<B.n) p[i]+=t.amount}
+    series.push({name:r.prevLabel==="même période 2025"?"Même période 2025":"Période précédente", color:cssVar("--prev"), data:p, prev:true});
+    series.push({name:"Période actuelle", color:cssVar("--s1"), data:c, area:true});
+  } else {
+    for(const s of STORES){
+      if(state.store!=="all" && s.id!==state.store) continue;
+      const c = new Array(B.n).fill(0);
+      for(const t of cur){const i=B.idx(t.d); if(t.store===s.id&&i>=0) c[i]+=t.amount}
+      series.push({name:s.short, color:cssVar("--s"+s.slot), data:c});
+    }
+  }
+  // Légende
+  const lg = document.getElementById("trendLegend"); lg.replaceChildren();
+  for(const s of series){
+    const k = el("span",{class:"key-line",style:"background:"+s.color});
+    if(s.prev) k.style.background = "repeating-linear-gradient(90deg,"+s.color+" 0 4px,transparent 4px 6px)";
+    const sp = el("span"); sp.append(k, document.createTextNode(s.name)); lg.append(sp);
+  }
+  document.getElementById("trendSub").textContent = (B.size===7?"Par semaine, ":"Par jour, ")+r.label+" · en FCFA";
+
+  const max = Math.max(1,...series.flatMap(s=>s.data));
+  const ticks = niceTicks(max);
+  const yMax = ticks[ticks.length-1];
+  const x = i => M.l + (B.n===1 ? (W-M.l-M.r)/2 : i*(W-M.l-M.r)/(B.n-1));
+  const y = v => H-M.b - v/yMax*(H-M.t-M.b);
+  const svg = svgEl("svg",{width:W,height:H,role:"img","aria-label":"Courbe du chiffre d'affaires"});
+  for(const t of ticks){
+    svg.append(svgEl("line",{x1:M.l,x2:W-M.r,y1:y(t),y2:y(t),stroke:t===0?cssVar("--axis"):cssVar("--grid"),"stroke-width":1}));
+    const tx = svgEl("text",{x:M.l-8,y:y(t)+4,"text-anchor":"end",class:"axis-text"}); tx.textContent = compact(t); svg.append(tx);
+  }
+  // Graduations X
+  const labelEvery = Math.max(1, Math.ceil(B.n / Math.max(2, Math.floor((W-M.l-M.r)/70))));
+  for(let i=0;i<B.n;i+=labelEvery){
+    const d = B.first + i*B.size;
+    const tx = svgEl("text",{x:x(i),y:H-8,"text-anchor":i===0?"start":"middle",class:"axis-text"});
+    tx.textContent = fDay(d); svg.append(tx);
+  }
+  // Séries
+  for(const s of series){
+    const d = s.data.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+    if(s.area){
+      svg.append(svgEl("path",{d:d+"L"+x(B.n-1)+" "+y(0)+"L"+x(0)+" "+y(0)+"Z",fill:s.color,"fill-opacity":.10}));
+    }
+    svg.append(svgEl("path",{d,fill:"none",stroke:s.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":s.prev?"5 4":"none"}));
+  }
+  // Point final de la série principale
+  const main = series[series.length-1];
+  if(state.mode==="total") svg.append(svgEl("circle",{cx:x(B.n-1),cy:y(main.data[B.n-1]),r:4,fill:main.color,stroke:cssVar("--surface"),"stroke-width":2}));
+  // Survol
+  const cross = svgEl("line",{y1:M.t,y2:H-M.b,stroke:cssVar("--axis"),"stroke-width":1,visibility:"hidden"});
+  const dots = series.map(s=>{const c=svgEl("circle",{r:4.5,fill:s.color,stroke:cssVar("--surface"),"stroke-width":2,visibility:"hidden"});return c});
+  svg.append(cross, ...dots);
+  const hit = svgEl("rect",{x:M.l-6,y:0,width:W-M.l-M.r+12,height:H,fill:"transparent",tabindex:0});
+  const at = (evt,i) => {
+    cross.setAttribute("x1",x(i)); cross.setAttribute("x2",x(i)); cross.setAttribute("visibility","visible");
+    series.forEach((s,k)=>{dots[k].setAttribute("cx",x(i));dots[k].setAttribute("cy",y(s.data[i]));dots[k].setAttribute("visibility","visible")});
+    const d0 = B.first+i*B.size, d1 = Math.min(r.end, d0+B.size-1);
+    const title = B.size===1 ? fFull(d0) : "Semaine du "+fDay(d0)+" au "+fDayY(d1);
+    const rows = [...series].reverse().map(s=>({v:fcfa(s.data[i]), n:s.name, color:s.color, dashed:s.prev}));
+    if(state.mode==="total"){const c=series[1].data[i],p=series[0].data[i]; if(p) rows.push({v:(c>=p?"+":"−")+pct(Math.abs(c-p)/p), n:"d'écart"})}
+    showTip(evt,title,rows);
+  };
+  hit.addEventListener("pointermove", e=>{
+    const rect = svg.getBoundingClientRect(); const px = e.clientX-rect.left;
+    const i = Math.max(0,Math.min(B.n-1,Math.round((px-M.l)/((W-M.l-M.r)/Math.max(1,B.n-1)))));
+    at(e,i);
+  });
+  hit.addEventListener("pointerleave", ()=>{hideTip();cross.setAttribute("visibility","hidden");dots.forEach(d=>d.setAttribute("visibility","hidden"))});
+  svg.append(hit);
+  box.append(svg);
+  return series[series.length-1].data;
+}
+
+function renderCats(r){
+  const cur = select(r.start,r.end,{ignoreCat:true}), prev = select(r.pStart,r.pEnd,{ignoreCat:true});
+  const agg = {}, pag = {};
+  for(const c of CATS){agg[c.id]={ca:0,qty:0,n:0};pag[c.id]=0}
+  for(const t of cur){agg[t.cat].ca+=t.amount;agg[t.cat].qty+=t.qty;agg[t.cat].n++}
+  for(const t of prev) pag[t.cat]+=t.amount;
+  const total = cur.reduce((s,t)=>s+t.amount,0)||1;
+  const rows = CATS.map(c=>({...c,...agg[c.id],prev:pag[c.id]})).sort((a,b)=>b.ca-a.ca);
+  const max = Math.max(1,...rows.map(r=>r.ca));
+  const box = document.getElementById("catList"); box.replaceChildren();
+  for(const c of rows){
+    const row = el("button",{class:"cat-row"+(state.cat!=="all"&&state.cat!==c.id?" dim":""),"aria-pressed":state.cat===c.id?"true":"false"});
+    const nm = el("div",{class:"nm"}); nm.append(document.createTextNode(c.name), el("small",{text:pct(c.ca/total)+" du CA"}));
+    const tr = el("div",{class:"bar-track"});
+    const b = el("div",{class:"bar",style:"width:calc("+(c.ca/max*100).toFixed(2)+"% - 70px)"});
+    tr.append(b, el("span",{class:"bar-val",text:compact(c.ca)}));
+    row.append(nm,tr);
+    row.addEventListener("pointermove",e=>showTip(e,c.name,[
+      {v:fcfa(c.ca),n:"chiffre d'affaires",color:cssVar("--s1"),rect:true},
+      {v:nf.format(c.qty),n:"articles vendus"},
+      {v:c.prev?((c.ca>=c.prev?"+":"−")+pct(Math.abs(c.ca-c.prev)/c.prev)):"—",n:"vs "+r.prevLabel}
+    ]));
+    row.addEventListener("pointerleave",hideTip);
+    row.addEventListener("click",()=>{state.cat = state.cat===c.id ? "all" : c.id; document.getElementById("catSel").value=state.cat; hideTip(); render()});
+    box.append(row);
+  }
+}
+
+function renderPay(cur){
+  const sums = PAYS.map(()=>({ca:0,n:0}));
+  for(const t of cur){sums[t.pay].ca+=t.amount;sums[t.pay].n++}
+  const total = sums.reduce((s,x)=>s+x.ca,0);
+  const bar = document.getElementById("payBar"), lg = document.getElementById("payLegend"), tb = document.getElementById("payTable");
+  bar.replaceChildren(); lg.replaceChildren(); tb.replaceChildren();
+  bar.setAttribute("aria-label","Répartition des paiements : "+PAYS.map((p,i)=>p.name+" "+(total?pct(sums[i].ca/total,0):"0 %")).join(", "));
+  PAYS.forEach((p,i)=>{
+    const share = total ? sums[i].ca/total : 0;
+    const color = cssVar("--s"+p.slot);
+    if(share>0){
+      const seg = el("div",{style:"flex:"+share+" 1 0;background:"+color});
+      const w = (bar.clientWidth||400)*share;
+      if(w>46) seg.textContent = pct(share,0);
+      seg.addEventListener("pointermove",e=>showTip(e,p.name,[{v:pct(share),n:"du CA",color,rect:true},{v:fcfa(sums[i].ca),n:""},{v:nf.format(sums[i].n),n:"ventes"}]));
+      seg.addEventListener("pointerleave",hideTip);
+      bar.append(seg);
+    }
+    const sp = el("span"); sp.append(el("span",{class:"key-rect",style:"background:"+color}), document.createTextNode(p.name)); lg.append(sp);
+    const tr = el("tr"); tr.append(el("td",{text:p.name}), el("td",{class:"num m",text:nf.format(sums[i].n)+" ventes"}), el("td",{class:"num",text:compact(sums[i].ca)+" FCFA"}));
+    tb.append(tr);
+  });
+}
+
+const HEAT_LIGHT = ["#eef5fe","#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
+const HEAT_DARK  = ["#1f2733","#0e3d7e","#1757ac","#2370cd","#257de0","#519ced","#84b9f3","#cce3fd"];
+function renderHeat(cur){
+  const grid = Array.from({length:7},()=>new Array(HOURS.length).fill(0));
+  for(const t of cur){const dw=(dateOf(t.d).getUTCDay()+6)%7; grid[dw][HOURS.indexOf(t.h)]++}
+  const max = Math.max(1,...grid.flat());
+  const ramp = document.documentElement.dataset.theme==="dark" ? HEAT_DARK : HEAT_LIGHT;
+  const box = document.getElementById("heat"); box.replaceChildren();
+  box.style.gridTemplateColumns = "38px repeat("+HOURS.length+",1fr)";
+  box.append(el("div"));
+  HOURS.forEach((h,i)=>box.append(el("div",{class:"hh",text:i%2===0?h+"h":""})));
+  const order = [1,2,3,4,5,6,0];
+  order.forEach((dw,ri)=>{
+    box.append(el("div",{class:"hl",text:JOURS_C[dw]}));
+    HOURS.forEach((h,ci)=>{
+      const v = grid[ri][ci]; const k = v===0?0:Math.min(ramp.length-1, 1+Math.floor(v/max*(ramp.length-1.0001)));
+      const c = el("div",{class:"cell",style:"background:"+ramp[k],tabindex:-1});
+      c.addEventListener("pointermove",e=>showTip(e,JOURS[dw].replace(/^./,m=>m.toUpperCase())+", "+h+" h – "+(h+1)+" h",[{v:nf.format(v),n:v>1?"ventes":"vente",color:ramp[k],rect:true}]));
+      c.addEventListener("pointerleave",hideTip);
+      box.append(c);
+    });
+  });
+  const lg = document.getElementById("heatLegend"); lg.replaceChildren();
+  const sw = el("span",{class:"sw"}); ramp.forEach(c=>sw.append(el("i",{style:"background:"+c})));
+  lg.append(document.createTextNode("Moins"), sw, document.createTextNode("Plus · max "+nf.format(max)+" ventes sur un créneau"));
+  return {grid,order};
+}
+
+function renderGoals(){
+  const from = dayOf(2026,11,1), end = LAST;
+  const prevFrom = dayOf(2025,11,1), prevTo = dayOf(2025,11,31);
+  const box = document.getElementById("goals"); box.replaceChildren();
+  // part du CA de décembre 2025 réalisée du 1er au 13 (toutes boutiques) : sert de rythme attendu
+  let a=0, all=0; for(const t of TX) if(t.d>=prevFrom&&t.d<=prevTo){all+=t.amount; if(t.d<=dayOf(2025,11,13)) a+=t.amount}
+  const HIST_SHARE = all ? a/all : 13/31;
+  const stores = STORES.filter(s=>state.store==="all"||s.id===state.store);
+  for(const s of stores){
+    let mtd=0;
+    for(const t of TX) if(t.store===s.id&&t.d>=from&&t.d<=end) mtd+=t.amount;
+    // objectif : moyenne mensuelle de septembre à novembre 2026, + 15 % pour les fêtes
+    let q=0; for(const t of TX) if(t.store===s.id&&t.d>=dayOf(2026,8,1)&&t.d<from) q+=t.amount;
+    const target = Math.round(q/3*1.15/1e6)*1e6;
+    // projection : décembre réalise historiquement ~38 % de son CA du 1er au 13
+    const histShare = HIST_SHARE;
+    const proj = mtd/histShare;
+    const ratio = proj/target;
+    const [stLabel, stColor] = ratio>=1.03 ? ["En avance", cssVar("--st-good")] : ratio>=0.97 ? ["Dans les temps", cssVar("--st-warn")] : ["En retard", cssVar("--st-crit")];
+    const g = el("div",{class:"goal"});
+    const r1 = el("div",{class:"row1"}); r1.append(el("b",{text:s.name}), el("span",{text:compact(mtd)+" / "+compact(target)+" FCFA"}));
+    const m = el("div",{class:"meter"}); const f = el("div",{class:"fill",style:"width:"+Math.min(100,mtd/target*100).toFixed(1)+"%"});
+    const pm = el("div",{class:"pace",style:"left:calc("+(histShare*100).toFixed(1)+"% - 1px)"});
+    m.append(f,pm);
+    m.addEventListener("pointermove",e=>showTip(e,s.name,[{v:pct(mtd/target),n:"de l'objectif atteint",color:cssVar("--accent"),rect:true},{v:pct(histShare),n:"attendu au 13 déc."},{v:fcfa(proj),n:"projection fin de mois"}]));
+    m.addEventListener("pointerleave",hideTip);
+    const r2 = el("div",{class:"row2"});
+    const st = el("span",{class:"status"}); st.append(el("i",{style:"background:"+stColor}), document.createTextNode(stLabel));
+    r2.append(st, el("span",{text:"Projection : "+compact(proj)+" FCFA ("+pct(ratio,0)+")"}));
+    g.append(r1,m,r2); box.append(g);
+  }
+  document.getElementById("goalSub").textContent = "CA du 1er au 13 décembre"+(state.cat!=="all"?" (objectif global, toutes catégories)":"")+". Objectif : moyenne de sept. à nov. + 15 %. Le trait marque le rythme attendu au 13.";
+}
+
+function renderTop(cur){
+  const agg = new Map();
+  for(const t of cur){const a=agg.get(t.pid)||{ca:0,qty:0,marge:0};a.ca+=t.amount;a.qty+=t.qty;a.marge+=t.amount-t.cost;agg.set(t.pid,a)}
+  const rows = [...agg.entries()].map(([pid,a])=>({p:PRODUCTS[pid],...a})).sort((a,b)=>b.ca-a.ca).slice(0,8);
+  const max = rows[0]?.ca||1;
+  const tb = document.getElementById("topTable"); tb.replaceChildren();
+  const th = el("thead"); const hr = el("tr");
+  ["#","Produit","Qté","Chiffre d'affaires","","Marge"].forEach((h,i)=>hr.append(el("th",{class:(i===2||i===3||i===5?"num":"")+(i>=4?" hide-sm":""),text:h})));
+  th.append(hr); tb.append(th);
+  const bd = el("tbody");
+  if(!rows.length) bd.append(el("tr",{},el("td",{colspan:6,class:"empty",text:"Aucune vente sur cette sélection"})));
+  rows.forEach((r,i)=>{
+    const tr = el("tr");
+    const prod = el("td"); prod.append(document.createTextNode(r.p.name), el("div",{class:"muted",style:"font-size:11.5px",text:CAT[r.p.cat].name}));
+    const barTd = el("td",{class:"hide-sm",style:"width:22%;min-width:70px"}); barTd.append(el("div",{class:"minibar",style:"width:"+(r.ca/max*100).toFixed(1)+"%"}));
+    tr.append(el("td",{class:"rank",text:String(i+1)}), prod, el("td",{class:"num",text:nf.format(r.qty)}), el("td",{class:"num",text:fcfa(r.ca)}), barTd, el("td",{class:"num muted hide-sm",text:pct(r.marge/r.ca,0)}));
+    bd.append(tr);
+  });
+  tb.append(bd);
+}
+
+function renderSellers(cur, prevArr){
+  const agg = new Map(), pg = new Map();
+  for(const t of cur){const a=agg.get(t.seller)||{ca:0,n:0,store:t.store};a.ca+=t.amount;a.n++;agg.set(t.seller,a)}
+  for(const t of prevArr) pg.set(t.seller,(pg.get(t.seller)||0)+t.amount);
+  const rows = [...agg.entries()].map(([name,a])=>({name,...a,prev:pg.get(name)||0})).sort((a,b)=>b.ca-a.ca);
+  const tb = document.getElementById("sellerTable"); tb.replaceChildren();
+  const hr = el("tr"); ["Vendeur","Ventes","CA","Évolution"].forEach((h,i)=>hr.append(el("th",{class:i?"num":"",text:h})));
+  tb.append(el("thead",{},hr));
+  const bd = el("tbody");
+  if(!rows.length) bd.append(el("tr",{},el("td",{colspan:4,class:"empty",text:"Aucune vente"})));
+  for(const r of rows.slice(0,6)){
+    const st = STORES.find(s=>s.id===r.store);
+    const who = el("div",{class:"who"}); const av = el("span",{class:"avatar",text:initials(r.name),style:"background:"+cssVar("--s"+st.slot)});
+    const nm = el("div"); nm.append(document.createTextNode(r.name), el("small",{text:st.short}));
+    who.append(av,nm);
+    const d = r.prev ? (r.ca-r.prev)/r.prev : null;
+    const ev = el("td",{class:"num"});
+    if(d===null) ev.append(el("span",{class:"muted",text:"—"}));
+    else ev.append(el("span",{style:"color:"+(d>=0?"var(--good-text)":"var(--bad-text)")+";font-weight:600",text:(d>=0?"▲ +":"▼ −")+pct(Math.abs(d),0)}));
+    const tr = el("tr"); tr.append(el("td",{},who), el("td",{class:"num",text:nf.format(r.n)}), el("td",{class:"num",text:compact(r.ca)}), ev);
+    bd.append(tr);
+  }
+  tb.append(bd);
+}
+
+const ICON = {
+  crit:'<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--st-crit)"/><path d="M5.5 5.5l5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  serious:'<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="var(--st-serious)"/><path d="M8 6v3.5" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="#0b0b0b"/></svg>',
+  warn:'<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--st-warn)"/><path d="M8 4.5v4" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".9" fill="#0b0b0b"/></svg>',
+};
+function renderStock(){
+  const stores = state.store==="all" ? ["cot","cal","pno"] : state.store==="web" ? ["cot"] : [state.store];
+  let rows = [];
+  for(const sid of stores) for(const s of STOCK[sid]){
+    const p = PRODUCTS[s.pid];
+    if(state.cat!=="all" && p.cat!==state.cat) continue;
+    if(s.stock>=s.seuil) continue;
+    const cover = s.perDay ? s.stock/s.perDay : Infinity;
+    rows.push({...s,p,cover});
+  }
+  rows.sort((a,b)=>a.cover-b.cover || b.perDay-a.perDay);
+  const total = rows.length; rows = rows.slice(0,8);
+  document.getElementById("stockSub").textContent = total+" produit"+(total>1?"s":"")+" à réapprovisionner"+(state.store==="web"?" (la vente en ligne est servie par le stock de Cotonou)":"")+". Seuil d'alerte : 12 jours de ventes.";
+  const tb = document.getElementById("stockTable"); tb.replaceChildren();
+  const hr = el("tr"); ["État","Produit","Boutique","En stock","Ventes / semaine","Couverture","À commander"].forEach((h,i)=>hr.append(el("th",{class:i>=3?"num":"",text:h})));
+  tb.append(el("thead",{},hr));
+  const bd = el("tbody");
+  if(!rows.length) bd.append(el("tr",{},el("td",{colspan:7,class:"empty",text:"Aucune alerte : tous les stocks sont suffisants."})));
+  for(const r of rows){
+    const lvl = r.stock===0 ? ["crit","Rupture"] : r.cover<5 ? ["serious","Critique"] : ["warn","Stock bas"];
+    const stTd = el("td"); const ps = el("span",{class:"pill-status"}); ps.innerHTML = ICON[lvl[0]]; ps.append(document.createTextNode(lvl[1])); stTd.append(ps);
+    const prod = el("td"); prod.append(document.createTextNode(r.p.name), el("div",{class:"muted",style:"font-size:11.5px",text:CAT[r.p.cat].name}));
+    const order = Math.max(1, Math.ceil(r.perDay*30 - r.stock));
+    const tr = el("tr");
+    tr.append(stTd, prod, el("td",{},el("span",{class:"tag",text:STORES.find(s=>s.id===r.store).short})),
+      el("td",{class:"num",text:nf.format(r.stock)}), el("td",{class:"num",text:nf1.format(r.perDay*7)}),
+      el("td",{class:"num",text:r.stock===0?"épuisé":nf1.format(r.cover)+" j"}), el("td",{class:"num",style:"font-weight:600",text:"+"+nf.format(order)}));
+    bd.append(tr);
+  }
+  tb.append(bd);
+}
+
+let txCache = [];
+function renderTx(cur){
+  const q = state.search.trim().toLowerCase();
+  txCache = cur.slice().reverse();
+  if(q) txCache = txCache.filter(t=>(PRODUCTS[t.pid].name+" "+t.seller+" "+t.ref+" "+STORES.find(s=>s.id===t.store).short+" "+PAYS[t.pay].name).toLowerCase().includes(q));
+  document.getElementById("txSub").textContent = nf.format(txCache.length)+" vente"+(txCache.length>1?"s":"")+" sur la sélection, de la plus récente à la plus ancienne";
+  const tb = document.getElementById("txTable"); tb.replaceChildren();
+  const hr = el("tr"); ["Date","N° facture","Produit","Boutique","Vendeur","Paiement","Qté","Montant"].forEach((h,i)=>hr.append(el("th",{class:i>=6?"num":"",text:h})));
+  tb.append(el("thead",{},hr));
+  const bd = el("tbody");
+  if(!txCache.length) bd.append(el("tr",{},el("td",{colspan:8,class:"empty",text:"Aucune vente ne correspond à la recherche."})));
+  for(const t of txCache.slice(0,state.shown)){
+    const tr = el("tr");
+    const dTd = el("td",{style:"white-space:nowrap"}); dTd.append(document.createTextNode(fDayY(t.d)), el("div",{class:"muted",style:"font-size:11.5px",text:String(t.h).padStart(2,"0")+" h "+String(t.min).padStart(2,"0")}));
+    const pay = el("td",{style:"white-space:nowrap"}); pay.append(el("span",{class:"key-rect",style:"background:"+cssVar("--s"+PAYS[t.pay].slot)+";margin-right:7px;vertical-align:-1px"}), document.createTextNode(PAYS[t.pay].name));
+    const amt = el("td",{class:"num",style:"font-weight:600"}); amt.append(document.createTextNode(fcfa(t.amount)));
+    if(t.disc) amt.append(el("div",{class:"muted",style:"font-size:11.5px;font-weight:400",text:"remise "+Math.round(t.disc*100)+" %"}));
+    tr.append(dTd, el("td",{class:"muted",style:"font-variant-numeric:tabular-nums;white-space:nowrap",text:t.ref}), el("td",{text:PRODUCTS[t.pid].name}),
+      el("td",{},el("span",{class:"tag",text:STORES.find(s=>s.id===t.store).short})), el("td",{style:"white-space:nowrap",text:t.seller}), pay, el("td",{class:"num",text:String(t.qty)}), amt);
+    bd.append(tr);
+  }
+  tb.append(bd);
+  document.getElementById("moreBtn").style.display = txCache.length>state.shown ? "" : "none";
+}
+
+function renderInsights(cur, prev, r, heat){
+  const ul = document.getElementById("insights"); ul.replaceChildren();
+  const add = (iconPath, parts) => {
+    const li = el("li"); const ic = el("span",{class:"ic"}); ic.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPath+'</svg>';
+    const tx = el("div"); for(const p of parts) tx.append(typeof p==="string" ? document.createTextNode(p) : el("b",{text:p.b}));
+    li.append(ic,tx); ul.append(li);
+  };
+  if(!cur.length){ add('<circle cx="12" cy="12" r="9"/>',["Aucune vente sur cette sélection."]); return; }
+  const tc = totals(cur), tp = totals(prev);
+  // 1. tendance globale
+  if(tp.ca){
+    const d = (tc.ca-tp.ca)/tp.ca;
+    add('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',["Le chiffre d'affaires ", {b:(d>=0?"progresse de ":"recule de ")+pct(Math.abs(d))}, " par rapport à la "+r.prevLabel+", avec ", {b:nf.format(tc.n)+" ventes"}, "."]);
+  }
+  // 2. catégorie / produit moteur
+  if(state.cat==="all"){
+    const by = {}; for(const t of cur) by[t.cat]=(by[t.cat]||0)+t.amount;
+    const best = Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+    add('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',["La catégorie ", {b:CAT[best[0]].name}, " pèse ", {b:pct(best[1]/tc.ca,0)}, " des ventes."]);
+  } else {
+    const by = {}; for(const t of cur) by[t.pid]=(by[t.pid]||0)+t.qty;
+    const best = Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+    add('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',["Produit le plus vendu : ", {b:PRODUCTS[best[0]].name}, " ("+nf.format(best[1])+" unités)."]);
+  }
+  // 3. boutique
+  if(state.store==="all"){
+    const by = {}, pb = {}; for(const t of cur) by[t.store]=(by[t.store]||0)+t.amount; for(const t of prev) pb[t.store]=(pb[t.store]||0)+t.amount;
+    const growth = STORES.filter(s=>pb[s.id]).map(s=>[s,(by[s.id]||0)/pb[s.id]-1]).sort((a,b)=>b[1]-a[1])[0];
+    if(growth) add('<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',[growth[1]>=0?"Plus forte progression : ":"Meilleure tenue : ", {b:growth[0].name}, " ("+(growth[1]>=0?"+":"−")+pct(Math.abs(growth[1]),0)+")."]);
+  } else {
+    add('<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',["Panier moyen de la boutique : ", {b:fcfa(tc.panier)}, ", marge brute de ", {b:pct(tc.tauxMarge,0)}, "."]);
+  }
+  // 4. affluence
+  let bd=0,bh=0,bv=-1; heat.grid.forEach((row,ri)=>row.forEach((v,ci)=>{if(v>bv){bv=v;bd=heat.order[ri];bh=HOURS[ci]}}));
+  add('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',["Créneau le plus chargé : ", {b:"le "+JOURS[bd]+" entre "+bh+" h et "+(bh+1)+" h"}, ". Prévoir du personnel en caisse."]);
+  // 5. Mobile Money
+  add('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',[{b:pct(tc.momo,0)}, " des encaissements passent par Mobile Money (MTN et Moov)."]);
+}
+
+/* =========================================================
+   6. Orchestration
+   ========================================================= */
+function render(){
+  const r = ranges();
+  const cur = select(r.start,r.end), prev = select(r.pStart,r.pEnd);
+  document.getElementById("rangeNote").textContent = "Données au 13 décembre 2026 · "+r.label.replace(/^du /,"du ");
+  document.querySelectorAll("#periodSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===state.period?"true":"false"));
+  document.querySelectorAll("#trendMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===state.mode?"true":"false"));
+  document.getElementById("resetBtn").style.display = (state.store!=="all"||state.cat!=="all") ? "inline-block" : "none";
+  const series = renderTrend(cur, r);
+  const tc = totals(cur), tp = totals(prev);
+  let sparkVals = series; if(state.mode!=="total"){ const B=buckets(r); sparkVals=new Array(B.n).fill(0); for(const t of cur){const i=B.idx(t.d); if(i>=0) sparkVals[i]+=t.amount} }
+  renderKPIs(tc, tp, r, sparkVals);
+  renderCats(r);
+  renderPay(cur);
+  const heat = renderHeat(cur);
+  renderInsights(cur, prev, r, heat);
+  renderGoals();
+  renderTop(cur);
+  renderSellers(cur, prev);
+  renderStock();
+  renderTx(cur);
+}
+
+// Contrôles
+const storeSel = document.getElementById("storeSel"), catSel = document.getElementById("catSel");
+storeSel.append(el("option",{value:"all",text:"Toutes les boutiques"}), ...STORES.map(s=>el("option",{value:s.id,text:s.name})));
+catSel.append(el("option",{value:"all",text:"Toutes les catégories"}), ...CATS.map(c=>el("option",{value:c.id,text:c.name})));
+storeSel.addEventListener("change",()=>{state.store=storeSel.value;state.shown=12;render()});
+catSel.addEventListener("change",()=>{state.cat=catSel.value;state.shown=12;render()});
+document.getElementById("periodSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.period=b.dataset.p;state.shown=12;render()});
+document.getElementById("trendMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.mode=b.dataset.m;render()});
+document.getElementById("resetBtn").addEventListener("click",()=>{state.store="all";state.cat="all";storeSel.value="all";catSel.value="all";render()});
+document.getElementById("moreBtn").addEventListener("click",()=>{state.shown+=25;renderTx(select(ranges().start,ranges().end))});
+let searchT; document.getElementById("txSearch").addEventListener("input",e=>{clearTimeout(searchT);searchT=setTimeout(()=>{state.search=e.target.value;state.shown=12;renderTx(select(ranges().start,ranges().end))},150)});
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  const r = ranges(); const rows = select(r.start,r.end);
+  const head = ["date","heure","facture","boutique","categorie","produit","quantite","montant_fcfa","cout_fcfa","paiement","vendeur"];
+  const esc = v => {v=String(v);return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const lines = [head.join(";")].concat(rows.map(t=>{const d=dateOf(t.d);return [d.toISOString().slice(0,10),String(t.h).padStart(2,"0")+":"+String(t.min).padStart(2,"0"),t.ref,STORES.find(s=>s.id===t.store).name,CAT[t.cat].name,PRODUCTS[t.pid].name,t.qty,t.amount,t.cost,PAYS[t.pay].name,t.seller].map(esc).join(";")}));
+  const blob = new Blob(["﻿"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a = el("a",{href:URL.createObjectURL(blob),download:"electro-calavi-ventes.csv"}); document.body.append(a); a.click(); a.remove();
+});
+const themeBtn = document.getElementById("themeBtn");
+const savedTheme = (()=>{try{return localStorage.getItem("ec-theme")}catch(e){return null}})();
+if(savedTheme==="dark" || (!savedTheme && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.theme="dark";
+themeBtn.addEventListener("click",()=>{
+  const dark = document.documentElement.dataset.theme!=="dark";
+  if(dark) document.documentElement.dataset.theme="dark"; else delete document.documentElement.dataset.theme;
+  try{localStorage.setItem("ec-theme",dark?"dark":"light")}catch(e){}
+  render();
+});
+let rz; new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(render,120)}).observe(document.getElementById("trendChart"));
+addEventListener("scroll",hideTip,{passive:true});
+render();
+</script>
+</body>
+</html>
